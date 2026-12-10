@@ -4,10 +4,10 @@ affect package
 Submodules
 ----------
 
-affect.va\_ann module
----------------------
+affect.sensor module
+--------------------
 
-.. automodule:: affect.va_ann
+.. automodule:: src.affect.sensor
    :members:
    :show-inheritance:
    :undoc-members:
@@ -15,7 +15,7 @@ affect.va\_ann module
 affect.va\_classic module
 -------------------------
 
-.. automodule:: affect.va_classic
+.. automodule:: src.affect.va_classic
    :members:
    :show-inheritance:
    :undoc-members:
@@ -23,7 +23,6 @@ affect.va\_classic module
 Module contents
 ---------------
 
-.. automodule:: affect
-   :members:
-   :show-inheritance:
-   :undoc-members:
+.. automodule:: src.affect
+   :no-index:
+

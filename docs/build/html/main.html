@@ -46,17 +46,22 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">affective-dynaq</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">main module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#main.discover_config_files"><code class="docutils literal notranslate"><span class="pre">discover_config_files()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#main.is_file_excluded"><code class="docutils literal notranslate"><span class="pre">is_file_excluded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main.ConfigManager"><code class="docutils literal notranslate"><span class="pre">ConfigManager</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#main.ConfigManager.discover"><code class="docutils literal notranslate"><span class="pre">ConfigManager.discover()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.ConfigManager.is_excluded"><code class="docutils literal notranslate"><span class="pre">ConfigManager.is_excluded()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main.ConfigManager.load"><code class="docutils literal notranslate"><span class="pre">ConfigManager.load()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#main.SimulatorApp"><code class="docutils literal notranslate"><span class="pre">SimulatorApp</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#main.SimulatorApp.run"><code class="docutils literal notranslate"><span class="pre">SimulatorApp.run()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#main.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#main.parse_config"><code class="docutils literal notranslate"><span class="pre">parse_config()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#main.run_single_config"><code class="docutils literal notranslate"><span class="pre">run_single_config()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="affect.html">affect package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="agent.html">agent package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="environment.html">environment package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="evaluation.html">evaluation package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maze.html">maze package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="policies.html">policies package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui.html">ui package</a></li>
@@ -91,138 +96,66 @@
              
   <section id="module-main">
 <span id="main-module"></span><h1>main module<a class="headerlink" href="#module-main" title="Link to this heading"></a></h1>
-<p>Main entry point for the Affective Dyna-Q GridWorld simulator.</p>
-<p>Loads configuration parameters from .cfg files in settings/, initializes
-the environment and agent, runs independent multi-seed experiments, and
-saves visual outputs and metric reports. Supports both single-configuration
-runs and batch sequential execution of all configurations via –all, with
-an optional –exclude flag to skip specific configuration files.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="main.discover_config_files">
-<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">discover_config_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'settings'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#main.discover_config_files" title="Link to this definition"></a></dt>
-<dd><p>Recursively discover all .cfg files in target_path, sorted alphabetically.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>target_path</strong> (<em>str</em>) – File path or directory path.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of sorted .cfg file paths.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str]</p>
-</dd>
-</dl>
+<p>Object-oriented entry point for the Affective Dyna-Q GridWorld simulator.</p>
+<p>Provides ConfigManager for loading/discovering .cfg files and SimulatorApp for
+orchestrating single-experiment or batch (–all / –exclude) runs in Headless
+or Pygame GUI mode.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="main.ConfigManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">ConfigManager</span></span><a class="headerlink" href="#main.ConfigManager" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Manages configuration parsing, recursive discovery, and exclusion filtering.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.ConfigManager.discover">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">discover</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'settings'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#main.ConfigManager.discover" title="Link to this definition"></a></dt>
+<dd><p>Recursively discover all .cfg files in target_path sorted alphabetically.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="main.is_file_excluded">
-<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">is_file_excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_patterns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#main.is_file_excluded" title="Link to this definition"></a></dt>
-<dd><p>Check if a file path matches any exclusion pattern or explicit file name.</p>
-<p>Matches by:
-- Exact absolute path
-- Normalized relative path (e.g. ‘settings/default.cfg’)
-- Filename with extension (e.g. ‘default.cfg’)
-- Filename without extension (e.g. ‘default’)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>file_path</strong> (<em>str</em>) – Path of configuration file to check.</p></li>
-<li><p><strong>exclude_patterns</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – List of exclusion strings/paths.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if file should be excluded, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.ConfigManager.is_excluded">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_excluded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_patterns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#main.ConfigManager.is_excluded" title="Link to this definition"></a></dt>
+<dd><p>Check whether file_path matches any user-specified exclusion pattern.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="main.main">
-<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#main.main" title="Link to this definition"></a></dt>
-<dd><p>Main execution function.</p>
-<p>Parses command-line arguments and launches the simulation in either GUI
-or headless mode, with support for single file or batch (–all) execution,
-and optional exclusion (–exclude) of specific configuration files.</p>
-<dl class="simple">
-<dt>CLI Usage:</dt><dd><ul class="simple">
-<li><dl class="simple">
-<dt>Run with GUI (default for single config):</dt><dd><p>python3 main.py settings/nama_file.cfg</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Run in headless (CLI terminal) mode:</dt><dd><p>python3 main.py –headless settings/nama_file.cfg</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Run all configuration files in settings/ sequentially:</dt><dd><p>python3 main.py –all
-python3 main.py –headless –all</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Run all configuration files while excluding specific files:</dt><dd><p>python3 main.py –all –exclude settings/default.cfg
-python3 main.py –all -e default.cfg kruskal_static.cfg</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Run all configuration files in a specific sub-folder:</dt><dd><p>python3 main.py –all settings/exponential_decay</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Default (loads settings/default.cfg in GUI):</dt><dd><p>python3 main.py</p>
-</dd>
-</dl>
-</li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="main.parse_config">
-<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">parse_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#main.parse_config" title="Link to this definition"></a></dt>
-<dd><p>Parse key-value configuration file with support for sections and lists.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.ConfigManager.load">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#main.ConfigManager.load" title="Link to this definition"></a></dt>
+<dd><p>Parse an INI-style .cfg file into a nested dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config_path</strong> (<em>str</em>) – File path to .cfg configuration file.</p>
+<dd class="field-odd"><p><strong>config_path</strong> (<em>str</em>) – Path to the .cfg file.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nested dictionary organized by sections.</p>
+<dd class="field-even"><p>Parsed sections and key-value pairs.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dict[str, Dict[str, Any]]</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>FileNotFoundError</strong> – If the configuration file cannot be found.</p>
+<dd class="field-even"><p><strong>FileNotFoundError</strong> – If config_path does not exist.</p>
 </dd>
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="main.SimulatorApp">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">SimulatorApp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.SimulatorApp" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Command-line application controller for the Affective Dyna-Q Simulator.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="main.SimulatorApp.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#main.SimulatorApp.run" title="Link to this definition"></a></dt>
+<dd><p>Parse CLI arguments and execute single or batch simulations.</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py function">
-<dt class="sig sig-object py" id="main.run_single_config">
-<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">run_single_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#main.run_single_config" title="Link to this definition"></a></dt>
-<dd><p>Run simulation for a single configuration file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>config_path</strong> (<em>str</em>) – Path to .cfg file.</p></li>
-<li><p><strong>mode</strong> (<em>str</em>) – Execution mode (‘headless’ or ‘gui’).</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if execution succeeded, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#main.main" title="Link to this definition"></a></dt>
+<dd><p>CLI entry point.</p>
 </dd></dl>
 
 </section>

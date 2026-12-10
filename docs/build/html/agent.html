@@ -49,22 +49,22 @@
 <li class="toctree-l2"><a class="reference internal" href="affect.html">affect package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">agent package</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-agent.dyna_q">agent.dyna_q module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#agent.dyna_q.DynaQAgent"><code class="docutils literal notranslate"><span class="pre">DynaQAgent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.agent.dyna_q">agent.dyna_q module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.dyna_q.DynaQAgent"><code class="docutils literal notranslate"><span class="pre">DynaQAgent</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-agent.planning">agent.planning module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#agent.planning.DynaModel"><code class="docutils literal notranslate"><span class="pre">DynaModel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.agent.planning">agent.planning module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.planning.DynaModel"><code class="docutils literal notranslate"><span class="pre">DynaModel</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-agent.q_table">agent.q_table module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#agent.q_table.QTable"><code class="docutils literal notranslate"><span class="pre">QTable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.agent.q_table">agent.q_table module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.q_table.QTable"><code class="docutils literal notranslate"><span class="pre">QTable</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-agent">Module contents</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#agent.DynaModel"><code class="docutils literal notranslate"><span class="pre">DynaModel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#agent.DynaQAgent"><code class="docutils literal notranslate"><span class="pre">DynaQAgent</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#agent.QTable"><code class="docutils literal notranslate"><span class="pre">QTable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.agent">Module contents</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.DynaModel"><code class="docutils literal notranslate"><span class="pre">DynaModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.DynaQAgent"><code class="docutils literal notranslate"><span class="pre">DynaQAgent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.agent.QTable"><code class="docutils literal notranslate"><span class="pre">QTable</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -107,23 +107,19 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 </section>
-<section id="module-agent.dyna_q">
-<span id="agent-dyna-q-module"></span><h2>agent.dyna_q module<a class="headerlink" href="#module-agent.dyna_q" title="Link to this heading"></a></h2>
-<p>Dyna-Q reinforcement learning agent implementation.</p>
-<p>Implements the tabular Dyna-Q architecture combining direct Q-learning,
-transition model learning, simulated planning sampling, modular exploration
-policies, and learning rate scheduling (Sutton &amp; Barto 1998; Feldmaier &amp; Diepold 2014).</p>
+<section id="module-src.agent.dyna_q">
+<span id="agent-dyna-q-module"></span><h2>agent.dyna_q module<a class="headerlink" href="#module-src.agent.dyna_q" title="Link to this heading"></a></h2>
+<p>Tabular Dyna-Q reinforcement learning agent with optional affective perception.</p>
+<p>Composes QTable, DynaModel, BasePolicy, and optional agent-side AffectiveSensor
++ ClassicValenceArousal modules under a clean object-oriented design.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.dyna_q.</span></span><span class="sig-name descname"><span class="pre">DynaQAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'static'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="policies.html#policies.BasePolicy" title="src.policies.base.BasePolicy"><span class="pre">BasePolicy</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agent.dyna_q.DynaQAgent" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.dyna_q.</span></span><span class="sig-name descname"><span class="pre">DynaQAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'static'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="policies.html#src.policies.base.BasePolicy" title="src.policies.base.BasePolicy"><span class="pre">BasePolicy</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="affect.html#src.affect.sensor.AffectiveSensor" title="src.affect.sensor.AffectiveSensor"><span class="pre">AffectiveSensor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">affect_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="affect.html#src.affect.va_classic.ClassicValenceArousal" title="src.affect.va_classic.ClassicValenceArousal"><span class="pre">ClassicValenceArousal</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias_reward_with_affect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Tabular Dyna-Q reinforcement learning agent.</p>
-<p>Combines direct reinforcement learning, environment model learning,
-planning updates from simulated experience, dynamic exploration policies,
-and adaptive learning rate schedules.</p>
+<p>Tabular Dyna-Q agent combining direct RL, model learning, planning, and affect.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.num_states">
-<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.num_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.num_states">
+<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.num_states" title="Link to this definition"></a></dt>
 <dd><p>Number of discrete environment states.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -133,9 +129,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.num_actions">
-<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.num_actions" title="Link to this definition"></a></dt>
-<dd><p>Number of actions available.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.num_actions">
+<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.num_actions" title="Link to this definition"></a></dt>
+<dd><p>Number of discrete actions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -144,8 +140,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.alpha">
-<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.alpha" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.alpha" title="Link to this definition"></a></dt>
 <dd><p>Current effective learning rate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -155,9 +151,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.alpha_mode">
-<span class="sig-name descname"><span class="pre">alpha_mode</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.alpha_mode" title="Link to this definition"></a></dt>
-<dd><p>Learning rate schedule mode (‘static’, ‘exponential_decay’, ‘adaptive_va’).</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.alpha_mode">
+<span class="sig-name descname"><span class="pre">alpha_mode</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.alpha_mode" title="Link to this definition"></a></dt>
+<dd><p>Learning rate mode (‘static’, ‘exponential_decay’, ‘adaptive_va’).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
@@ -166,9 +162,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.alpha_init">
-<span class="sig-name descname"><span class="pre">alpha_init</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.alpha_init" title="Link to this definition"></a></dt>
-<dd><p>Initial learning rate for exponential decay.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.gamma">
+<span class="sig-name descname"><span class="pre">gamma</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.gamma" title="Link to this definition"></a></dt>
+<dd><p>Discount factor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -177,42 +173,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.alpha_min">
-<span class="sig-name descname"><span class="pre">alpha_min</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.alpha_min" title="Link to this definition"></a></dt>
-<dd><p>Floor value for decaying learning rate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.alpha_decay">
-<span class="sig-name descname"><span class="pre">alpha_decay</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.alpha_decay" title="Link to this definition"></a></dt>
-<dd><p>Multiplicative decay rate per episode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.gamma">
-<span class="sig-name descname"><span class="pre">gamma</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.gamma" title="Link to this definition"></a></dt>
-<dd><p>Discount rate parameter.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.planning_steps">
-<span class="sig-name descname"><span class="pre">planning_steps</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.planning_steps" title="Link to this definition"></a></dt>
-<dd><p>Number of planning updates per real step (p_steps).</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.planning_steps">
+<span class="sig-name descname"><span class="pre">planning_steps</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.planning_steps" title="Link to this definition"></a></dt>
+<dd><p>Simulated planning steps executed per real step.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -221,137 +184,157 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.policy">
-<span class="sig-name descname"><span class="pre">policy</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.policy" title="Link to this definition"></a></dt>
-<dd><p>Exploration strategy policy instance.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.policy">
+<span class="sig-name descname"><span class="pre">policy</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.policy" title="Link to this definition"></a></dt>
+<dd><p>Action-selection exploration policy.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="policies.html#policies.base.BasePolicy" title="policies.base.BasePolicy">BasePolicy</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="policies.html#src.policies.base.BasePolicy" title="src.policies.base.BasePolicy">BasePolicy</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.q_table">
-<span class="sig-name descname"><span class="pre">q_table</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.q_table" title="Link to this definition"></a></dt>
-<dd><p>Internal action-value function table.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.q_table">
+<span class="sig-name descname"><span class="pre">q_table</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.q_table" title="Link to this definition"></a></dt>
+<dd><p>Tabular state-action value function Q(s, a).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#agent.q_table.QTable" title="agent.q_table.QTable">QTable</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#src.agent.q_table.QTable" title="src.agent.q_table.QTable">QTable</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.model" title="Link to this definition"></a></dt>
-<dd><p>Internal environment transition memory.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.model" title="Link to this definition"></a></dt>
+<dd><p>Learned deterministic transition model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#agent.planning.DynaModel" title="agent.planning.DynaModel">DynaModel</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#src.agent.planning.DynaModel" title="src.agent.planning.DynaModel">DynaModel</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.last_updated_state">
-<span class="sig-name descname"><span class="pre">last_updated_state</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.last_updated_state" title="Link to this definition"></a></dt>
-<dd><p>State index updated in the latest step.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.sensor">
+<span class="sig-name descname"><span class="pre">sensor</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.sensor" title="Link to this definition"></a></dt>
+<dd><p>Agent-side sensory perception module.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Optional[int]</p>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="affect.html#src.affect.sensor.AffectiveSensor" title="src.affect.sensor.AffectiveSensor">AffectiveSensor</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.affect_model">
+<span class="sig-name descname"><span class="pre">affect_model</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.affect_model" title="Link to this definition"></a></dt>
+<dd><p>Agent-side Valence-Arousal model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="affect.html#src.affect.va_classic.ClassicValenceArousal" title="src.affect.va_classic.ClassicValenceArousal">ClassicValenceArousal</a>]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.decay_episode">
-<span class="sig-name descname"><span class="pre">decay_episode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">episode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.decay_episode" title="Link to this definition"></a></dt>
-<dd><p>Decay exploration parameter and learning rate after an episode finishes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>episode</strong> (<em>int</em>) – Completed episode index (1-based).</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.decay_episode">
+<span class="sig-name descname"><span class="pre">decay_episode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">episode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.decay_episode" title="Link to this definition"></a></dt>
+<dd><p>Update episode-based decay schedules for policy and learning rate.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.epsilon">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">epsilon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.epsilon" title="Link to this definition"></a></dt>
-<dd><p>Convenience property for current exploration parameter.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.epsilon">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">epsilon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.epsilon" title="Link to this definition"></a></dt>
+<dd><p>Active exploration parameter from the composed policy.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.has_affect">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_affect</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.has_affect" title="Link to this definition"></a></dt>
+<dd><p>Whether agent-side affective monitoring is active.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.reset" title="Link to this definition"></a></dt>
-<dd><p>Completely reset agent Q-table, model, policy parameters, and learning rate.</p>
-<p>Used when switching between multi-fixed seeds to guarantee run independence.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.select_action">
-<span class="sig-name descname"><span class="pre">select_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.select_action" title="Link to this definition"></a></dt>
-<dd><p>Select action using the configured exploration policy.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.perceive_and_learn">
+<span class="sig-name descname"><span class="pre">perceive_and_learn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.perceive_and_learn" title="Link to this definition"></a></dt>
+<dd><p>Perceive sensory cues (if affective), update affect, and learn from transition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state</strong> (<em>int</em>) – Discrete state index.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> (<em>int</em>) – Origin state index.</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – Executed action index.</p></li>
+<li><p><strong>reward</strong> (<em>float</em>) – Objective environment reward.</p></li>
+<li><p><strong>next_state</strong> (<em>int</em>) – Resulting state index.</p></li>
+<li><p><strong>terminated</strong> (<em>bool</em>) – Whether goal was reached.</p></li>
+<li><p><strong>agent_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Resulting coordinate in GridWorld.</p></li>
+<li><p><strong>collision</strong> (<em>bool</em>) – Whether a physical collision occurred.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Selected action index.</p>
+<dd class="field-even"><p>Affective metrics snapshot if enabled, else empty dict.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int</p>
+<dd class="field-odd"><p>Dict[str, Any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.update" title="Link to this definition"></a></dt>
-<dd><p>Update Q-table directly, record transition into model, and execute planning.</p>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all learned knowledge, policy schedules, and affective states.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.select_action">
+<span class="sig-name descname"><span class="pre">select_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.select_action" title="Link to this definition"></a></dt>
+<dd><p>Choose an action using the agent’s exploration policy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.start_episode">
+<span class="sig-name descname"><span class="pre">start_episode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.start_episode" title="Link to this definition"></a></dt>
+<dd><p>Reset short-term episodic sensory &amp; affective memory (preserving Q-table).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>state</strong> (<em>int</em>) – State before action.</p></li>
-<li><p><strong>action</strong> (<em>int</em>) – Executed action.</p></li>
-<li><p><strong>reward</strong> (<em>float</em>) – Received reward.</p></li>
-<li><p><strong>next_state</strong> (<em>int</em>) – Resulting state.</p></li>
-<li><p><strong>terminated</strong> (<em>bool</em>) – Whether the episode ended at next_state.</p></li>
-</ul>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Initial affective snapshot if enabled, otherwise empty dict.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[str, Any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.dyna_q.DynaQAgent.update_affect">
-<span class="sig-name descname"><span class="pre">update_affect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arousal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.dyna_q.DynaQAgent.update_affect" title="Link to this definition"></a></dt>
-<dd><p>Propagate Core Affect signals to policy and learning rate modules.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>valence</strong> (<em>float</em>) – Current Valence V(t).</p></li>
-<li><p><strong>arousal</strong> (<em>float</em>) – Current Arousal A(t).</p></li>
-</ul>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.update" title="Link to this definition"></a></dt>
+<dd><p>Perform direct Q-learning update, model update, and simulated planning.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.dyna_q.DynaQAgent.update_affect">
+<span class="sig-name descname"><span class="pre">update_affect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arousal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.dyna_q.DynaQAgent.update_affect" title="Link to this definition"></a></dt>
+<dd><p>Propagate Core Affect coordinates (Valence, Arousal) to adaptive schedules.</p>
 </dd></dl>
 
 </dd></dl>
 
 </section>
-<section id="module-agent.planning">
-<span id="agent-planning-module"></span><h2>agent.planning module<a class="headerlink" href="#module-agent.planning" title="Link to this heading"></a></h2>
+<section id="module-src.agent.planning">
+<span id="agent-planning-module"></span><h2>agent.planning module<a class="headerlink" href="#module-src.agent.planning" title="Link to this heading"></a></h2>
 <p>Dyna model learning and simulated planning memory.</p>
 <p>Stores environment transition dynamics experienced by the agent and performs
 planning updates via random sampling of previously experienced state-action pairs.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.planning.DynaModel">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.planning.</span></span><span class="sig-name descname"><span class="pre">DynaModel</span></span><a class="headerlink" href="#agent.planning.DynaModel" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.planning.</span></span><span class="sig-name descname"><span class="pre">DynaModel</span></span><a class="headerlink" href="#src.agent.planning.DynaModel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Deterministic environment transition model for Dyna-Q planning.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.transitions">
-<span class="sig-name descname"><span class="pre">transitions</span></span><a class="headerlink" href="#agent.planning.DynaModel.transitions" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.transitions">
+<span class="sig-name descname"><span class="pre">transitions</span></span><a class="headerlink" href="#src.agent.planning.DynaModel.transitions" title="Link to this definition"></a></dt>
 <dd><p>Mapping from (state, action) -&gt; (reward, next_state).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -361,8 +344,8 @@ planning updates via random sampling of previously experienced state-action pair
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.visited_states">
-<span class="sig-name descname"><span class="pre">visited_states</span></span><a class="headerlink" href="#agent.planning.DynaModel.visited_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.visited_states">
+<span class="sig-name descname"><span class="pre">visited_states</span></span><a class="headerlink" href="#src.agent.planning.DynaModel.visited_states" title="Link to this definition"></a></dt>
 <dd><p>List of states previously encountered.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -372,8 +355,8 @@ planning updates via random sampling of previously experienced state-action pair
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.actions_taken">
-<span class="sig-name descname"><span class="pre">actions_taken</span></span><a class="headerlink" href="#agent.planning.DynaModel.actions_taken" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.actions_taken">
+<span class="sig-name descname"><span class="pre">actions_taken</span></span><a class="headerlink" href="#src.agent.planning.DynaModel.actions_taken" title="Link to this definition"></a></dt>
 <dd><p>Set of actions taken in each visited state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -383,15 +366,15 @@ planning updates via random sampling of previously experienced state-action pair
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.plan">
-<span class="sig-name descname"><span class="pre">plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agent.QTable" title="src.agent.q_table.QTable"><span class="pre">QTable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.planning.DynaModel.plan" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.plan">
+<span class="sig-name descname"><span class="pre">plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.agent.q_table.QTable" title="src.agent.q_table.QTable"><span class="pre">QTable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.planning.DynaModel.plan" title="Link to this definition"></a></dt>
 <dd><p>Execute Dyna-Q planning updates using simulated experience.</p>
 <p>Randomly samples previously visited (state, action) pairs from memory
 and applies Q-learning update (Eq. 1).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>q_table</strong> (<a class="reference internal" href="#agent.q_table.QTable" title="agent.q_table.QTable"><em>QTable</em></a>) – The agent’s Q-table to update.</p></li>
+<li><p><strong>q_table</strong> (<a class="reference internal" href="#src.agent.q_table.QTable" title="src.agent.q_table.QTable"><em>QTable</em></a>) – The agent’s Q-table to update.</p></li>
 <li><p><strong>planning_steps</strong> (<em>int</em>) – Number of simulated transitions to replay (p_steps).</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – Step-size / learning rate.</p></li>
 <li><p><strong>gamma</strong> (<em>float</em>) – Discount rate.</p></li>
@@ -402,14 +385,14 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.planning.DynaModel.reset" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.planning.DynaModel.reset" title="Link to this definition"></a></dt>
 <dd><p>Clear all stored transitions and model history.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.planning.DynaModel.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.planning.DynaModel.update" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.planning.DynaModel.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.planning.DynaModel.update" title="Link to this definition"></a></dt>
 <dd><p>Record an observed environment transition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -426,18 +409,18 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 </section>
-<section id="module-agent.q_table">
-<span id="agent-q-table-module"></span><h2>agent.q_table module<a class="headerlink" href="#module-agent.q_table" title="Link to this heading"></a></h2>
+<section id="module-src.agent.q_table">
+<span id="agent-q-table-module"></span><h2>agent.q_table module<a class="headerlink" href="#module-src.agent.q_table" title="Link to this heading"></a></h2>
 <p>Tabular Q-value storage for reinforcement learning.</p>
 <p>Manages state-action value table Q(s, a) with initialization, lookup, and updates.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.q_table.QTable">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.q_table.</span></span><span class="sig-name descname"><span class="pre">QTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agent.q_table.QTable" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.q_table.</span></span><span class="sig-name descname"><span class="pre">QTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.agent.q_table.QTable" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Tabular state-action value function representation.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.q_table.QTable.num_states">
-<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#agent.q_table.QTable.num_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.num_states">
+<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#src.agent.q_table.QTable.num_states" title="Link to this definition"></a></dt>
 <dd><p>Number of distinct states.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -447,8 +430,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.q_table.QTable.num_actions">
-<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#agent.q_table.QTable.num_actions" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.num_actions">
+<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#src.agent.q_table.QTable.num_actions" title="Link to this definition"></a></dt>
 <dd><p>Number of actions available per state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -458,8 +441,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.q_table.QTable.table">
-<span class="sig-name descname"><span class="pre">table</span></span><a class="headerlink" href="#agent.q_table.QTable.table" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.table">
+<span class="sig-name descname"><span class="pre">table</span></span><a class="headerlink" href="#src.agent.q_table.QTable.table" title="Link to this definition"></a></dt>
 <dd><p>Mapping from (state, action) to Q-value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -469,8 +452,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.q_table.QTable.default_value">
-<span class="sig-name descname"><span class="pre">default_value</span></span><a class="headerlink" href="#agent.q_table.QTable.default_value" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.default_value">
+<span class="sig-name descname"><span class="pre">default_value</span></span><a class="headerlink" href="#src.agent.q_table.QTable.default_value" title="Link to this definition"></a></dt>
 <dd><p>Default initial Q-value (typically 0.0).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -480,8 +463,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.q_table.QTable.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#agent.q_table.QTable.get" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.agent.q_table.QTable.get" title="Link to this definition"></a></dt>
 <dd><p>Retrieve the Q-value for a given state-action pair.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -500,8 +483,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.q_table.QTable.get_action_values">
-<span class="sig-name descname"><span class="pre">get_action_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agent.q_table.QTable.get_action_values" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.get_action_values">
+<span class="sig-name descname"><span class="pre">get_action_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.q_table.QTable.get_action_values" title="Link to this definition"></a></dt>
 <dd><p>Get all action Q-values for a given state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -517,8 +500,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.q_table.QTable.get_best_action">
-<span class="sig-name descname"><span class="pre">get_best_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agent.q_table.QTable.get_best_action" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.get_best_action">
+<span class="sig-name descname"><span class="pre">get_best_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.agent.q_table.QTable.get_best_action" title="Link to this definition"></a></dt>
 <dd><p>Get the greedy action with highest Q-value, breaking ties randomly.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -537,14 +520,14 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.q_table.QTable.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.q_table.QTable.reset" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.q_table.QTable.reset" title="Link to this definition"></a></dt>
 <dd><p>Clear all learned Q-values back to the initial default value.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.q_table.QTable.set">
-<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.q_table.QTable.set" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.q_table.QTable.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.q_table.QTable.set" title="Link to this definition"></a></dt>
 <dd><p>Set the Q-value for a given state-action pair.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -560,18 +543,18 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 </section>
-<section id="module-agent">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-agent" title="Link to this heading"></a></h2>
+<section id="module-src.agent">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-src.agent" title="Link to this heading"></a></h2>
 <p>Agent package for reinforcement learning.</p>
 <p>Provides Dyna-Q agent, planning transition model, and Q-table structures.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.DynaModel">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.</span></span><span class="sig-name descname"><span class="pre">DynaModel</span></span><a class="headerlink" href="#agent.DynaModel" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.</span></span><span class="sig-name descname"><span class="pre">DynaModel</span></span><a class="headerlink" href="#src.agent.DynaModel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Deterministic environment transition model for Dyna-Q planning.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaModel.transitions">
-<span class="sig-name descname"><span class="pre">transitions</span></span><a class="headerlink" href="#agent.DynaModel.transitions" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.transitions">
+<span class="sig-name descname"><span class="pre">transitions</span></span><a class="headerlink" href="#src.agent.DynaModel.transitions" title="Link to this definition"></a></dt>
 <dd><p>Mapping from (state, action) -&gt; (reward, next_state).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -581,8 +564,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaModel.visited_states">
-<span class="sig-name descname"><span class="pre">visited_states</span></span><a class="headerlink" href="#agent.DynaModel.visited_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.visited_states">
+<span class="sig-name descname"><span class="pre">visited_states</span></span><a class="headerlink" href="#src.agent.DynaModel.visited_states" title="Link to this definition"></a></dt>
 <dd><p>List of states previously encountered.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -592,8 +575,8 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaModel.actions_taken">
-<span class="sig-name descname"><span class="pre">actions_taken</span></span><a class="headerlink" href="#agent.DynaModel.actions_taken" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.actions_taken">
+<span class="sig-name descname"><span class="pre">actions_taken</span></span><a class="headerlink" href="#src.agent.DynaModel.actions_taken" title="Link to this definition"></a></dt>
 <dd><p>Set of actions taken in each visited state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -603,15 +586,15 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaModel.plan">
-<span class="sig-name descname"><span class="pre">plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#agent.QTable" title="src.agent.q_table.QTable"><span class="pre">QTable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaModel.plan" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.plan">
+<span class="sig-name descname"><span class="pre">plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.agent.q_table.QTable" title="src.agent.q_table.QTable"><span class="pre">QTable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaModel.plan" title="Link to this definition"></a></dt>
 <dd><p>Execute Dyna-Q planning updates using simulated experience.</p>
 <p>Randomly samples previously visited (state, action) pairs from memory
 and applies Q-learning update (Eq. 1).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>q_table</strong> (<a class="reference internal" href="#agent.QTable" title="agent.QTable"><em>QTable</em></a>) – The agent’s Q-table to update.</p></li>
+<li><p><strong>q_table</strong> (<a class="reference internal" href="#src.agent.QTable" title="src.agent.QTable"><em>QTable</em></a>) – The agent’s Q-table to update.</p></li>
 <li><p><strong>planning_steps</strong> (<em>int</em>) – Number of simulated transitions to replay (p_steps).</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – Step-size / learning rate.</p></li>
 <li><p><strong>gamma</strong> (<em>float</em>) – Discount rate.</p></li>
@@ -622,14 +605,14 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaModel.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaModel.reset" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaModel.reset" title="Link to this definition"></a></dt>
 <dd><p>Clear all stored transitions and model history.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaModel.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaModel.update" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaModel.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaModel.update" title="Link to this definition"></a></dt>
 <dd><p>Record an observed environment transition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -646,16 +629,13 @@ and applies Q-learning update (Eq. 1).</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.DynaQAgent">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.</span></span><span class="sig-name descname"><span class="pre">DynaQAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'static'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="policies.html#policies.BasePolicy" title="src.policies.base.BasePolicy"><span class="pre">BasePolicy</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agent.DynaQAgent" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.</span></span><span class="sig-name descname"><span class="pre">DynaQAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'static'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_decay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">planning_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="policies.html#src.policies.base.BasePolicy" title="src.policies.base.BasePolicy"><span class="pre">BasePolicy</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="affect.html#src.affect.sensor.AffectiveSensor" title="src.affect.sensor.AffectiveSensor"><span class="pre">AffectiveSensor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">affect_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="affect.html#src.affect.va_classic.ClassicValenceArousal" title="src.affect.va_classic.ClassicValenceArousal"><span class="pre">ClassicValenceArousal</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias_reward_with_affect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.agent.DynaQAgent" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Tabular Dyna-Q reinforcement learning agent.</p>
-<p>Combines direct reinforcement learning, environment model learning,
-planning updates from simulated experience, dynamic exploration policies,
-and adaptive learning rate schedules.</p>
+<p>Tabular Dyna-Q agent combining direct RL, model learning, planning, and affect.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.num_states">
-<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#agent.DynaQAgent.num_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.num_states">
+<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#src.agent.DynaQAgent.num_states" title="Link to this definition"></a></dt>
 <dd><p>Number of discrete environment states.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -665,9 +645,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.num_actions">
-<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#agent.DynaQAgent.num_actions" title="Link to this definition"></a></dt>
-<dd><p>Number of actions available.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.num_actions">
+<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#src.agent.DynaQAgent.num_actions" title="Link to this definition"></a></dt>
+<dd><p>Number of discrete actions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -676,8 +656,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.alpha">
-<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#agent.DynaQAgent.alpha" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#src.agent.DynaQAgent.alpha" title="Link to this definition"></a></dt>
 <dd><p>Current effective learning rate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -687,9 +667,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.alpha_mode">
-<span class="sig-name descname"><span class="pre">alpha_mode</span></span><a class="headerlink" href="#agent.DynaQAgent.alpha_mode" title="Link to this definition"></a></dt>
-<dd><p>Learning rate schedule mode (‘static’, ‘exponential_decay’, ‘adaptive_va’).</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.alpha_mode">
+<span class="sig-name descname"><span class="pre">alpha_mode</span></span><a class="headerlink" href="#src.agent.DynaQAgent.alpha_mode" title="Link to this definition"></a></dt>
+<dd><p>Learning rate mode (‘static’, ‘exponential_decay’, ‘adaptive_va’).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
@@ -698,9 +678,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.alpha_init">
-<span class="sig-name descname"><span class="pre">alpha_init</span></span><a class="headerlink" href="#agent.DynaQAgent.alpha_init" title="Link to this definition"></a></dt>
-<dd><p>Initial learning rate for exponential decay.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.gamma">
+<span class="sig-name descname"><span class="pre">gamma</span></span><a class="headerlink" href="#src.agent.DynaQAgent.gamma" title="Link to this definition"></a></dt>
+<dd><p>Discount factor.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -709,42 +689,9 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.alpha_min">
-<span class="sig-name descname"><span class="pre">alpha_min</span></span><a class="headerlink" href="#agent.DynaQAgent.alpha_min" title="Link to this definition"></a></dt>
-<dd><p>Floor value for decaying learning rate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.alpha_decay">
-<span class="sig-name descname"><span class="pre">alpha_decay</span></span><a class="headerlink" href="#agent.DynaQAgent.alpha_decay" title="Link to this definition"></a></dt>
-<dd><p>Multiplicative decay rate per episode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.gamma">
-<span class="sig-name descname"><span class="pre">gamma</span></span><a class="headerlink" href="#agent.DynaQAgent.gamma" title="Link to this definition"></a></dt>
-<dd><p>Discount rate parameter.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.planning_steps">
-<span class="sig-name descname"><span class="pre">planning_steps</span></span><a class="headerlink" href="#agent.DynaQAgent.planning_steps" title="Link to this definition"></a></dt>
-<dd><p>Number of planning updates per real step (p_steps).</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.planning_steps">
+<span class="sig-name descname"><span class="pre">planning_steps</span></span><a class="headerlink" href="#src.agent.DynaQAgent.planning_steps" title="Link to this definition"></a></dt>
+<dd><p>Simulated planning steps executed per real step.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -753,131 +700,151 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.policy">
-<span class="sig-name descname"><span class="pre">policy</span></span><a class="headerlink" href="#agent.DynaQAgent.policy" title="Link to this definition"></a></dt>
-<dd><p>Exploration strategy policy instance.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.policy">
+<span class="sig-name descname"><span class="pre">policy</span></span><a class="headerlink" href="#src.agent.DynaQAgent.policy" title="Link to this definition"></a></dt>
+<dd><p>Action-selection exploration policy.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="policies.html#policies.base.BasePolicy" title="policies.base.BasePolicy">BasePolicy</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="policies.html#src.policies.base.BasePolicy" title="src.policies.base.BasePolicy">BasePolicy</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.q_table">
-<span class="sig-name descname"><span class="pre">q_table</span></span><a class="headerlink" href="#agent.DynaQAgent.q_table" title="Link to this definition"></a></dt>
-<dd><p>Internal action-value function table.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.q_table">
+<span class="sig-name descname"><span class="pre">q_table</span></span><a class="headerlink" href="#src.agent.DynaQAgent.q_table" title="Link to this definition"></a></dt>
+<dd><p>Tabular state-action value function Q(s, a).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#agent.QTable" title="agent.QTable">QTable</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#src.agent.QTable" title="src.agent.QTable">QTable</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.model">
-<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#agent.DynaQAgent.model" title="Link to this definition"></a></dt>
-<dd><p>Internal environment transition memory.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#src.agent.DynaQAgent.model" title="Link to this definition"></a></dt>
+<dd><p>Learned deterministic transition model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#agent.DynaModel" title="agent.DynaModel">DynaModel</a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#src.agent.DynaModel" title="src.agent.DynaModel">DynaModel</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.DynaQAgent.last_updated_state">
-<span class="sig-name descname"><span class="pre">last_updated_state</span></span><a class="headerlink" href="#agent.DynaQAgent.last_updated_state" title="Link to this definition"></a></dt>
-<dd><p>State index updated in the latest step.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.sensor">
+<span class="sig-name descname"><span class="pre">sensor</span></span><a class="headerlink" href="#src.agent.DynaQAgent.sensor" title="Link to this definition"></a></dt>
+<dd><p>Agent-side sensory perception module.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Optional[int]</p>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="affect.html#src.affect.sensor.AffectiveSensor" title="src.affect.sensor.AffectiveSensor">AffectiveSensor</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.affect_model">
+<span class="sig-name descname"><span class="pre">affect_model</span></span><a class="headerlink" href="#src.agent.DynaQAgent.affect_model" title="Link to this definition"></a></dt>
+<dd><p>Agent-side Valence-Arousal model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="affect.html#src.affect.va_classic.ClassicValenceArousal" title="src.affect.va_classic.ClassicValenceArousal">ClassicValenceArousal</a>]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaQAgent.decay_episode">
-<span class="sig-name descname"><span class="pre">decay_episode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">episode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaQAgent.decay_episode" title="Link to this definition"></a></dt>
-<dd><p>Decay exploration parameter and learning rate after an episode finishes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>episode</strong> (<em>int</em>) – Completed episode index (1-based).</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.decay_episode">
+<span class="sig-name descname"><span class="pre">decay_episode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">episode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.decay_episode" title="Link to this definition"></a></dt>
+<dd><p>Update episode-based decay schedules for policy and learning rate.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="agent.DynaQAgent.epsilon">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">epsilon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#agent.DynaQAgent.epsilon" title="Link to this definition"></a></dt>
-<dd><p>Convenience property for current exploration parameter.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.epsilon">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">epsilon</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.agent.DynaQAgent.epsilon" title="Link to this definition"></a></dt>
+<dd><p>Active exploration parameter from the composed policy.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.has_affect">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_affect</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.agent.DynaQAgent.has_affect" title="Link to this definition"></a></dt>
+<dd><p>Whether agent-side affective monitoring is active.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaQAgent.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaQAgent.reset" title="Link to this definition"></a></dt>
-<dd><p>Completely reset agent Q-table, model, policy parameters, and learning rate.</p>
-<p>Used when switching between multi-fixed seeds to guarantee run independence.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaQAgent.select_action">
-<span class="sig-name descname"><span class="pre">select_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agent.DynaQAgent.select_action" title="Link to this definition"></a></dt>
-<dd><p>Select action using the configured exploration policy.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.perceive_and_learn">
+<span class="sig-name descname"><span class="pre">perceive_and_learn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.perceive_and_learn" title="Link to this definition"></a></dt>
+<dd><p>Perceive sensory cues (if affective), update affect, and learn from transition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state</strong> (<em>int</em>) – Discrete state index.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> (<em>int</em>) – Origin state index.</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – Executed action index.</p></li>
+<li><p><strong>reward</strong> (<em>float</em>) – Objective environment reward.</p></li>
+<li><p><strong>next_state</strong> (<em>int</em>) – Resulting state index.</p></li>
+<li><p><strong>terminated</strong> (<em>bool</em>) – Whether goal was reached.</p></li>
+<li><p><strong>agent_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Resulting coordinate in GridWorld.</p></li>
+<li><p><strong>collision</strong> (<em>bool</em>) – Whether a physical collision occurred.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Selected action index.</p>
+<dd class="field-even"><p>Affective metrics snapshot if enabled, else empty dict.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int</p>
+<dd class="field-odd"><p>Dict[str, Any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaQAgent.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaQAgent.update" title="Link to this definition"></a></dt>
-<dd><p>Update Q-table directly, record transition into model, and execute planning.</p>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all learned knowledge, policy schedules, and affective states.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.select_action">
+<span class="sig-name descname"><span class="pre">select_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.select_action" title="Link to this definition"></a></dt>
+<dd><p>Choose an action using the agent’s exploration policy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.start_episode">
+<span class="sig-name descname"><span class="pre">start_episode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.start_episode" title="Link to this definition"></a></dt>
+<dd><p>Reset short-term episodic sensory &amp; affective memory (preserving Q-table).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>state</strong> (<em>int</em>) – State before action.</p></li>
-<li><p><strong>action</strong> (<em>int</em>) – Executed action.</p></li>
-<li><p><strong>reward</strong> (<em>float</em>) – Received reward.</p></li>
-<li><p><strong>next_state</strong> (<em>int</em>) – Resulting state.</p></li>
-<li><p><strong>terminated</strong> (<em>bool</em>) – Whether the episode ended at next_state.</p></li>
-</ul>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Initial affective snapshot if enabled, otherwise empty dict.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dict[str, Any]</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.DynaQAgent.update_affect">
-<span class="sig-name descname"><span class="pre">update_affect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arousal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.DynaQAgent.update_affect" title="Link to this definition"></a></dt>
-<dd><p>Propagate Core Affect signals to policy and learning rate modules.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>valence</strong> (<em>float</em>) – Current Valence V(t).</p></li>
-<li><p><strong>arousal</strong> (<em>float</em>) – Current Arousal A(t).</p></li>
-</ul>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.update" title="Link to this definition"></a></dt>
+<dd><p>Perform direct Q-learning update, model update, and simulated planning.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.agent.DynaQAgent.update_affect">
+<span class="sig-name descname"><span class="pre">update_affect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arousal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.DynaQAgent.update_affect" title="Link to this definition"></a></dt>
+<dd><p>Propagate Core Affect coordinates (Valence, Arousal) to adaptive schedules.</p>
 </dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="agent.QTable">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">agent.</span></span><span class="sig-name descname"><span class="pre">QTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#agent.QTable" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.agent.</span></span><span class="sig-name descname"><span class="pre">QTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_actions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.agent.QTable" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Tabular state-action value function representation.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.QTable.num_states">
-<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#agent.QTable.num_states" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.num_states">
+<span class="sig-name descname"><span class="pre">num_states</span></span><a class="headerlink" href="#src.agent.QTable.num_states" title="Link to this definition"></a></dt>
 <dd><p>Number of distinct states.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -887,8 +854,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.QTable.num_actions">
-<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#agent.QTable.num_actions" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.num_actions">
+<span class="sig-name descname"><span class="pre">num_actions</span></span><a class="headerlink" href="#src.agent.QTable.num_actions" title="Link to this definition"></a></dt>
 <dd><p>Number of actions available per state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -898,8 +865,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.QTable.table">
-<span class="sig-name descname"><span class="pre">table</span></span><a class="headerlink" href="#agent.QTable.table" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.table">
+<span class="sig-name descname"><span class="pre">table</span></span><a class="headerlink" href="#src.agent.QTable.table" title="Link to this definition"></a></dt>
 <dd><p>Mapping from (state, action) to Q-value.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -909,8 +876,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="agent.QTable.default_value">
-<span class="sig-name descname"><span class="pre">default_value</span></span><a class="headerlink" href="#agent.QTable.default_value" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.default_value">
+<span class="sig-name descname"><span class="pre">default_value</span></span><a class="headerlink" href="#src.agent.QTable.default_value" title="Link to this definition"></a></dt>
 <dd><p>Default initial Q-value (typically 0.0).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -920,8 +887,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.QTable.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#agent.QTable.get" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.agent.QTable.get" title="Link to this definition"></a></dt>
 <dd><p>Retrieve the Q-value for a given state-action pair.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -940,8 +907,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.QTable.get_action_values">
-<span class="sig-name descname"><span class="pre">get_action_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#agent.QTable.get_action_values" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.get_action_values">
+<span class="sig-name descname"><span class="pre">get_action_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.agent.QTable.get_action_values" title="Link to this definition"></a></dt>
 <dd><p>Get all action Q-values for a given state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -957,8 +924,8 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.QTable.get_best_action">
-<span class="sig-name descname"><span class="pre">get_best_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#agent.QTable.get_best_action" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.get_best_action">
+<span class="sig-name descname"><span class="pre">get_best_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.agent.QTable.get_best_action" title="Link to this definition"></a></dt>
 <dd><p>Get the greedy action with highest Q-value, breaking ties randomly.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -977,14 +944,14 @@ and adaptive learning rate schedules.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.QTable.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.QTable.reset" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.QTable.reset" title="Link to this definition"></a></dt>
 <dd><p>Clear all learned Q-values back to the initial default value.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="agent.QTable.set">
-<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#agent.QTable.set" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.agent.QTable.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.agent.QTable.set" title="Link to this definition"></a></dt>
 <dd><p>Set the Q-value for a given state-action pair.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

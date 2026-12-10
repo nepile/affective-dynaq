@@ -48,15 +48,16 @@
 <li class="toctree-l2"><a class="reference internal" href="main.html">main module</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">affect package</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-affect.va_ann">affect.va_ann module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-affect.va_classic">affect.va_classic module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#affect.va_classic.ClassicValenceArousal"><code class="docutils literal notranslate"><span class="pre">ClassicValenceArousal</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.affect.sensor">affect.sensor module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.affect.sensor.AffectiveSensor"><code class="docutils literal notranslate"><span class="pre">AffectiveSensor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#src.affect.sensor.SensoryObservation"><code class="docutils literal notranslate"><span class="pre">SensoryObservation</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-affect">Module contents</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#affect.ClassicValenceArousal"><code class="docutils literal notranslate"><span class="pre">ClassicValenceArousal</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.affect.va_classic">affect.va_classic module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.affect.va_classic.ClassicValenceArousal"><code class="docutils literal notranslate"><span class="pre">ClassicValenceArousal</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#module-contents">Module contents</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="agent.html">agent package</a></li>
@@ -98,33 +99,154 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 </section>
-<section id="module-affect.va_ann">
-<span id="affect-va-ann-module"></span><h2>affect.va_ann module<a class="headerlink" href="#module-affect.va_ann" title="Link to this heading"></a></h2>
-</section>
-<section id="module-affect.va_classic">
-<span id="affect-va-classic-module"></span><h2>affect.va_classic module<a class="headerlink" href="#module-affect.va_classic" title="Link to this heading"></a></h2>
-<p>Classic Valence-Arousal dimensional emotion model.</p>
-<p>Implements the discrete dynamical frequency system and Core Affect calculations
-from Feldmaier and Diepold (2014): “Path-finding Using Reinforcement Learning
-and Affective States”.</p>
+<section id="module-src.affect.sensor">
+<span id="affect-sensor-module"></span><h2>affect.sensor module<a class="headerlink" href="#module-src.affect.sensor" title="Link to this heading"></a></h2>
+<p>Agent-side sensory perception module for affective appraisal.</p>
+<p>Extracts environmental cues (wall collisions, action direction changes,
+Bresenham line-of-sight to goal, and Euclidean distance progression from start)
+from the agent’s perspective without coupling emotion logic into GridWorld.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">affect.va_classic.</span></span><span class="sig-name descname"><span class="pre">ClassicValenceArousal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_goal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.affect.sensor.</span></span><span class="sig-name descname"><span class="pre">AffectiveSensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Valence-Arousal emotion model based on Feldmaier and Diepold (2014).</p>
+<p>Agent-side perception sensor tracking navigation cues for emotion appraisal.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.grid" title="Link to this definition"></a></dt>
+<dd><p>Observed 2D layout matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[List[int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.start_pos">
+<span class="sig-name descname"><span class="pre">start_pos</span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.start_pos" title="Link to this definition"></a></dt>
+<dd><p>Episode starting coordinate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple[int, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.goal_pos">
+<span class="sig-name descname"><span class="pre">goal_pos</span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.goal_pos" title="Link to this definition"></a></dt>
+<dd><p>Target goal coordinate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple[int, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.wall_value">
+<span class="sig-name descname"><span class="pre">wall_value</span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.wall_value" title="Link to this definition"></a></dt>
+<dd><p>Obstacle cell identifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.observe">
+<span class="sig-name descname"><span class="pre">observe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.affect.sensor.SensoryObservation" title="src.affect.sensor.SensoryObservation"><span class="pre">SensoryObservation</span></a></span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.observe" title="Link to this definition"></a></dt>
+<dd><p>Observe sensory signals resulting from an agent’s step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>agent_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Resulting agent coordinate after the step.</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – Executed action index.</p></li>
+<li><p><strong>collision</strong> (<em>bool</em>) – Whether a physical collision occurred on this step.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Computed sensory cues for affective evaluation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.affect.sensor.SensoryObservation" title="src.affect.sensor.SensoryObservation">SensoryObservation</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.affect.sensor.AffectiveSensor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#src.affect.sensor.AffectiveSensor.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset short-term sensory memory at the beginning of an episode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the goal is initially in line of sight from start_pos.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.affect.sensor.</span></span><span class="sig-name descname"><span class="pre">SensoryObservation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_changed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_in_sight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_increasing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist_to_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affect.sensor.SensoryObservation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sensory cues perceived by the agent on a single step (collision, dir_changed, goal_in_sight, distance_increasing, dist_to_start).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation.collision">
+<span class="sig-name descname"><span class="pre">collision</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.affect.sensor.SensoryObservation.collision" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation.dir_changed">
+<span class="sig-name descname"><span class="pre">dir_changed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.affect.sensor.SensoryObservation.dir_changed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation.dist_to_start">
+<span class="sig-name descname"><span class="pre">dist_to_start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.affect.sensor.SensoryObservation.dist_to_start" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation.distance_increasing">
+<span class="sig-name descname"><span class="pre">distance_increasing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.affect.sensor.SensoryObservation.distance_increasing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.sensor.SensoryObservation.goal_in_sight">
+<span class="sig-name descname"><span class="pre">goal_in_sight</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#src.affect.sensor.SensoryObservation.goal_in_sight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-src.affect.va_classic">
+<span id="affect-va-classic-module"></span><h2>affect.va_classic module<a class="headerlink" href="#module-src.affect.va_classic" title="Link to this heading"></a></h2>
+<p>Classic Valence-Arousal dimensional emotion model (Feldmaier &amp; Diepold, 2014).</p>
+<p>Implements the discrete dynamical short-term frequency system and Core Affect
+(Valence, Arousal) state transitions on the agent side.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.affect.va_classic.</span></span><span class="sig-name descname"><span class="pre">ClassicValenceArousal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_goal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Valence-Arousal dimensional emotion model (Feldmaier &amp; Diepold, 2014).</p>
 <dl class="simple">
-<dt>Maintains four short-term memory frequency variables:</dt><dd><ul class="simple">
+<dt>Maintains four short-term memory frequency variables in [-1.0, 1.0]:</dt><dd><ul class="simple">
 <li><p>f_col: Frequency of wall collisions.</p></li>
 <li><p>f_dir: Frequency of action direction changes.</p></li>
-<li><p>f_goal: Frequency of target goal visibility.</p></li>
-<li><p>f_right: Frequency of moving in the right direction (away from start).</p></li>
+<li><p>f_goal: Frequency of goal line-of-sight visibility.</p></li>
+<li><p>f_right: Frequency of distance progression away from start.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.nu">
-<span class="sig-name descname"><span class="pre">nu</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.nu" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for collision frequency update (default: 0.2).</p>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.nu">
+<span class="sig-name descname"><span class="pre">nu</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.nu" title="Link to this definition"></a></dt>
+<dd><p>Slope factor for collision frequency update.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -133,9 +255,9 @@ and Affective States”.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.theta1">
-<span class="sig-name descname"><span class="pre">theta1</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.theta1" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for direction change update (default: 0.2).</p>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.theta1">
+<span class="sig-name descname"><span class="pre">theta1</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.theta1" title="Link to this definition"></a></dt>
+<dd><p>Slope factor for direction change update.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -144,9 +266,9 @@ and Affective States”.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.theta2">
-<span class="sig-name descname"><span class="pre">theta2</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.theta2" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for goal in sight update (default: 0.2).</p>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.theta2">
+<span class="sig-name descname"><span class="pre">theta2</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.theta2" title="Link to this definition"></a></dt>
+<dd><p>Slope factor for goal-in-sight update.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -155,9 +277,9 @@ and Affective States”.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.kappa">
-<span class="sig-name descname"><span class="pre">kappa</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.kappa" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for right direction update (default: 0.15).</p>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.kappa">
+<span class="sig-name descname"><span class="pre">kappa</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.kappa" title="Link to this definition"></a></dt>
+<dd><p>Slope factor for distance progression update.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -166,52 +288,8 @@ and Affective States”.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.f_col">
-<span class="sig-name descname"><span class="pre">f_col</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.f_col" title="Link to this definition"></a></dt>
-<dd><p>Current collision frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.f_dir">
-<span class="sig-name descname"><span class="pre">f_dir</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.f_dir" title="Link to this definition"></a></dt>
-<dd><p>Current direction change frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.f_goal">
-<span class="sig-name descname"><span class="pre">f_goal</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.f_goal" title="Link to this definition"></a></dt>
-<dd><p>Current goal in sight frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.f_right">
-<span class="sig-name descname"><span class="pre">f_right</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.f_right" title="Link to this definition"></a></dt>
-<dd><p>Current right direction frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.valence">
-<span class="sig-name descname"><span class="pre">valence</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.valence" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.valence">
+<span class="sig-name descname"><span class="pre">valence</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.valence" title="Link to this definition"></a></dt>
 <dd><p>Current Valence V(t) in [-1.0, 1.0].</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -221,8 +299,8 @@ and Affective States”.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.arousal">
-<span class="sig-name descname"><span class="pre">arousal</span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.arousal" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.arousal">
+<span class="sig-name descname"><span class="pre">arousal</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.arousal" title="Link to this definition"></a></dt>
 <dd><p>Current Arousal A(t) in [-1.0, 1.0].</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -231,71 +309,70 @@ and Affective States”.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.QUADRANT_LABELS">
+<span class="sig-name descname"><span class="pre">QUADRANT_LABELS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'Q1':</span> <span class="pre">'Excited</span> <span class="pre">/</span> <span class="pre">Happy',</span> <span class="pre">'Q2':</span> <span class="pre">'Relaxed</span> <span class="pre">/</span> <span class="pre">Calm',</span> <span class="pre">'Q3':</span> <span class="pre">'Sad</span> <span class="pre">/</span> <span class="pre">Depressed',</span> <span class="pre">'Q4':</span> <span class="pre">'Anxious</span> <span class="pre">/</span> <span class="pre">Fearful'}</span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.QUADRANT_LABELS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.get_quadrant">
-<span class="sig-name descname"><span class="pre">get_quadrant</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.get_quadrant" title="Link to this definition"></a></dt>
-<dd><p>Determine the emotional quadrant in the Valence-Arousal core affect plane.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><dl class="simple">
-<dt>One of ‘Q1’ (Excited/Happy), ‘Q2’ (Relaxed/Calm),</dt><dd><p>’Q3’ (Sad/Depressed), or ‘Q4’ (Anxious/Fearful).</p>
-</dd>
-</dl>
-</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.get_quadrant">
+<span class="sig-name descname"><span class="pre">get_quadrant</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.get_quadrant" title="Link to this definition"></a></dt>
+<dd><p>Return the active emotional quadrant (‘Q1’, ‘Q2’, ‘Q3’, or ‘Q4’).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.get_quadrant_label">
-<span class="sig-name descname"><span class="pre">get_quadrant_label</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.get_quadrant_label" title="Link to this definition"></a></dt>
-<dd><p>Get descriptive psychological label for the current quadrant.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Affect label (‘Excited/Happy’, ‘Relaxed/Calm’, ‘Sad/Depressed’, ‘Anxious/Fearful’).</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.get_quadrant_label">
+<span class="sig-name descname"><span class="pre">get_quadrant_label</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.get_quadrant_label" title="Link to this definition"></a></dt>
+<dd><p>Return human-readable psychological label for the active quadrant.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.reset" title="Link to this definition"></a></dt>
-<dd><p>Reset all frequency values and emotion coordinates to initial values.</p>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.get_state_dict">
+<span class="sig-name descname"><span class="pre">get_state_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">goal_in_sight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.get_state_dict" title="Link to this definition"></a></dt>
+<dd><p>Export current affective state and frequencies as a dictionary.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="affect.va_classic.ClassicValenceArousal.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_changed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_in_sight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_increasing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#affect.va_classic.ClassicValenceArousal.update" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all frequency memories and Core Affect coordinates.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_changed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_in_sight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_increasing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.update" title="Link to this definition"></a></dt>
 <dd><p>Update discrete dynamical frequencies and compute Core Affect (V, A).</p>
-<dl class="simple">
-<dt>Equations from Feldmaier &amp; Diepold (2014):</dt><dd><p>f_col(t)   = f_col(t-1) + ( (1 if c else -1) - f_col(t-1) ) * nu
-f_dir(t)   = f_dir(t-1) + ( (1 if d else -1) - f_dir(t-1) ) * theta1
-f_goal(t)  = f_goal(t-1) + ( (1 if g else -1) - f_goal(t-1) ) * theta2
-f_right(t) = f_right(t-1) + ( (1 if i else -1) - f_right(t-1) ) * kappa
-A(t) = (f_dir + f_col) / 2 if g == 0 else (f_dir + f_col + f_goal) / 3
-V(t) = (f_goal + f_right) / 2</p>
-</dd>
-</dl>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>collision</strong> (<em>bool</em>) – Whether agent collided with a wall in current step (c).</p></li>
-<li><p><strong>dir_changed</strong> (<em>bool</em>) – Whether current action changed from previous action (d).</p></li>
-<li><p><strong>goal_in_sight</strong> (<em>bool</em>) – Whether unblocked line of sight exists to goal (g).</p></li>
-<li><p><strong>distance_increasing</strong> (<em>bool</em>) – Whether distance to start increased (i = 1 or -1).</p></li>
+<li><p><strong>collision</strong> (<em>bool</em>) – Wall collision indicator.</p></li>
+<li><p><strong>dir_changed</strong> (<em>bool</em>) – Direction change indicator.</p></li>
+<li><p><strong>goal_in_sight</strong> (<em>bool</em>) – Unblocked goal line-of-sight indicator.</p></li>
+<li><p><strong>distance_increasing</strong> (<em>bool</em>) – Distance from start increasing indicator.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dictionary containing updated valence, arousal, and frequencies.</p>
+<dd class="field-even"><p>Updated valence, arousal, quadrant, and frequencies.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, float]</p>
+<dd class="field-odd"><p>Dict[str, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.affect.va_classic.ClassicValenceArousal.update_from_observation">
+<span class="sig-name descname"><span class="pre">update_from_observation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.affect.sensor.SensoryObservation" title="src.affect.sensor.SensoryObservation"><span class="pre">SensoryObservation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.affect.va_classic.ClassicValenceArousal.update_from_observation" title="Link to this definition"></a></dt>
+<dd><p>Update affect state directly from a SensoryObservation object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>obs</strong> (<a class="reference internal" href="#src.affect.sensor.SensoryObservation" title="src.affect.sensor.SensoryObservation"><em>SensoryObservation</em></a>) – Perceived sensory cues for the step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Updated affect state snapshot dictionary.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[str, Any]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -303,206 +380,9 @@ V(t) = (f_goal + f_right) / 2</p>
 </dd></dl>
 
 </section>
-<section id="module-affect">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-affect" title="Link to this heading"></a></h2>
-<p>Affective computing and emotional model package.</p>
-<p>Provides models for computing Valence-Arousal core affect dynamics
-from sensory and reinforcement learning states.</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">affect.</span></span><span class="sig-name descname"><span class="pre">ClassicValenceArousal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_col</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_goal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_f_right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#affect.ClassicValenceArousal" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Valence-Arousal emotion model based on Feldmaier and Diepold (2014).</p>
-<dl class="simple">
-<dt>Maintains four short-term memory frequency variables:</dt><dd><ul class="simple">
-<li><p>f_col: Frequency of wall collisions.</p></li>
-<li><p>f_dir: Frequency of action direction changes.</p></li>
-<li><p>f_goal: Frequency of target goal visibility.</p></li>
-<li><p>f_right: Frequency of moving in the right direction (away from start).</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.nu">
-<span class="sig-name descname"><span class="pre">nu</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.nu" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for collision frequency update (default: 0.2).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.theta1">
-<span class="sig-name descname"><span class="pre">theta1</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.theta1" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for direction change update (default: 0.2).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.theta2">
-<span class="sig-name descname"><span class="pre">theta2</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.theta2" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for goal in sight update (default: 0.2).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.kappa">
-<span class="sig-name descname"><span class="pre">kappa</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.kappa" title="Link to this definition"></a></dt>
-<dd><p>Slope factor for right direction update (default: 0.15).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.f_col">
-<span class="sig-name descname"><span class="pre">f_col</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.f_col" title="Link to this definition"></a></dt>
-<dd><p>Current collision frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.f_dir">
-<span class="sig-name descname"><span class="pre">f_dir</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.f_dir" title="Link to this definition"></a></dt>
-<dd><p>Current direction change frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.f_goal">
-<span class="sig-name descname"><span class="pre">f_goal</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.f_goal" title="Link to this definition"></a></dt>
-<dd><p>Current goal in sight frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.f_right">
-<span class="sig-name descname"><span class="pre">f_right</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.f_right" title="Link to this definition"></a></dt>
-<dd><p>Current right direction frequency in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.valence">
-<span class="sig-name descname"><span class="pre">valence</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.valence" title="Link to this definition"></a></dt>
-<dd><p>Current Valence V(t) in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.arousal">
-<span class="sig-name descname"><span class="pre">arousal</span></span><a class="headerlink" href="#affect.ClassicValenceArousal.arousal" title="Link to this definition"></a></dt>
-<dd><p>Current Arousal A(t) in [-1.0, 1.0].</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.get_quadrant">
-<span class="sig-name descname"><span class="pre">get_quadrant</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#affect.ClassicValenceArousal.get_quadrant" title="Link to this definition"></a></dt>
-<dd><p>Determine the emotional quadrant in the Valence-Arousal core affect plane.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><dl class="simple">
-<dt>One of ‘Q1’ (Excited/Happy), ‘Q2’ (Relaxed/Calm),</dt><dd><p>’Q3’ (Sad/Depressed), or ‘Q4’ (Anxious/Fearful).</p>
-</dd>
-</dl>
-</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.get_quadrant_label">
-<span class="sig-name descname"><span class="pre">get_quadrant_label</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#affect.ClassicValenceArousal.get_quadrant_label" title="Link to this definition"></a></dt>
-<dd><p>Get descriptive psychological label for the current quadrant.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Affect label (‘Excited/Happy’, ‘Relaxed/Calm’, ‘Sad/Depressed’, ‘Anxious/Fearful’).</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.reset">
-<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#affect.ClassicValenceArousal.reset" title="Link to this definition"></a></dt>
-<dd><p>Reset all frequency values and emotion coordinates to initial values.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="affect.ClassicValenceArousal.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">collision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dir_changed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_in_sight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_increasing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#affect.ClassicValenceArousal.update" title="Link to this definition"></a></dt>
-<dd><p>Update discrete dynamical frequencies and compute Core Affect (V, A).</p>
-<dl class="simple">
-<dt>Equations from Feldmaier &amp; Diepold (2014):</dt><dd><p>f_col(t)   = f_col(t-1) + ( (1 if c else -1) - f_col(t-1) ) * nu
-f_dir(t)   = f_dir(t-1) + ( (1 if d else -1) - f_dir(t-1) ) * theta1
-f_goal(t)  = f_goal(t-1) + ( (1 if g else -1) - f_goal(t-1) ) * theta2
-f_right(t) = f_right(t-1) + ( (1 if i else -1) - f_right(t-1) ) * kappa
-A(t) = (f_dir + f_col) / 2 if g == 0 else (f_dir + f_col + f_goal) / 3
-V(t) = (f_goal + f_right) / 2</p>
-</dd>
-</dl>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>collision</strong> (<em>bool</em>) – Whether agent collided with a wall in current step (c).</p></li>
-<li><p><strong>dir_changed</strong> (<em>bool</em>) – Whether current action changed from previous action (d).</p></li>
-<li><p><strong>goal_in_sight</strong> (<em>bool</em>) – Whether unblocked line of sight exists to goal (g).</p></li>
-<li><p><strong>distance_increasing</strong> (<em>bool</em>) – Whether distance to start increased (i = 1 or -1).</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dictionary containing updated valence, arousal, and frequencies.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, float]</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
+<section id="module-contents">
+<h2>Module contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<p>Agent-side affective perception and Valence-Arousal emotion modeling package.</p>
 </section>
 </section>
 

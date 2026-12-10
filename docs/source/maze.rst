@@ -4,10 +4,18 @@ maze package
 Submodules
 ----------
 
+maze.base module
+----------------
+
+.. automodule:: src.maze.base
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 maze.cellular\_automata module
 ------------------------------
 
-.. automodule:: maze.cellular_automata
+.. automodule:: src.maze.cellular_automata
    :members:
    :show-inheritance:
    :undoc-members:
@@ -15,7 +23,7 @@ maze.cellular\_automata module
 maze.kruskal module
 -------------------
 
-.. automodule:: maze.kruskal
+.. automodule:: src.maze.kruskal
    :members:
    :show-inheritance:
    :undoc-members:
@@ -23,7 +31,7 @@ maze.kruskal module
 maze.validation module
 ----------------------
 
-.. automodule:: maze.validation
+.. automodule:: src.maze.validation
    :members:
    :show-inheritance:
    :undoc-members:
@@ -31,7 +39,6 @@ maze.validation module
 Module contents
 ---------------
 
-.. automodule:: maze
-   :members:
-   :show-inheritance:
-   :undoc-members:
+.. automodule:: src.maze
+   :no-index:
+

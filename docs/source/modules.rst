@@ -8,7 +8,6 @@ affective-dynaq
    affect
    agent
    environment
-   evaluation
    maze
    policies
    ui

@@ -1,118 +1,133 @@
-"""Cellular Automata based maze and cave generator.
-
-Generates organic, cave-like environments with natural obstacle clusters using 2D
-cellular automata without artificial perimeter wall enclosures.
-"""
+"""Cellular Automata maze and organic obstacle cluster generator."""
 
 import random
 from typing import List, Optional
-from src.maze.validation import find_connected_components
+from src.maze.base import BaseMazeGenerator
+from src.maze.validation import MazeAnalyzer
 
 
-def count_wall_neighbors_inbounds(
-    grid: List[List[int]],
-    r: int,
-    c: int,
-    wall_value: int = 1,
-) -> int:
-    """Count obstacle neighbors in the 8-Moore neighborhood within grid boundaries.
+class CellularAutomataMazeGenerator(BaseMazeGenerator):
+    """2D Cellular Automata procedural maze generator.
 
-    Only in-bounds neighbors are counted to prevent artificial border clustering.
+    Generates organic obstacle clusters without artificial outer wall enclosures
+    and fills disconnected open pockets so the traversable space is unified.
 
-    Args:
-        grid (List[List[int]]): 2D grid matrix.
-        r (int): Row coordinate.
-        c (int): Column coordinate.
-        wall_value (int, optional): Cell value for obstacles. Defaults to 1.
-
-    Returns:
-        int: Number of neighboring wall cells.
+    Attributes:
+        initial_wall_prob (float): Initial random obstacle density in [0.0, 1.0].
+        iterations (int): Number of CA smoothing iterations.
+        survive_thresh (int): Minimum Moore wall neighbors for an obstacle to survive.
+        birth_thresh (int): Minimum Moore wall neighbors for a path cell to become wall.
+        fill_small_components (bool): Whether to fill disconnected open pockets.
     """
-    height = len(grid)
-    width = len(grid[0])
-    count = 0
 
-    for dr in (-1, 0, 1):
-        for dc in (-1, 0, 1):
-            if dr == 0 and dc == 0:
-                continue
-            nr, nc = r + dr, c + dc
-            if 0 <= nr < height and 0 <= nc < width:
-                if grid[nr][nc] == wall_value:
-                    count += 1
-    return count
+    def __init__(
+        self,
+        height: int,
+        width: int,
+        initial_wall_prob: float = 0.42,
+        iterations: int = 2,
+        survive_thresh: int = 3,
+        birth_thresh: int = 5,
+        wall_value: int = 1,
+        path_value: int = 0,
+        fill_small_components: bool = True,
+    ) -> None:
+        """Initialize CellularAutomataMazeGenerator.
 
+        Args:
+            height (int): Grid height (>= 3).
+            width (int): Grid width (>= 3).
+            initial_wall_prob (float, optional): Initial obstacle probability. Defaults to 0.42.
+            iterations (int, optional): Smoothing iterations. Defaults to 2.
+            survive_thresh (int, optional): Wall survival threshold. Defaults to 3.
+            birth_thresh (int, optional): Wall birth threshold. Defaults to 5.
+            wall_value (int, optional): Obstacle cell value. Defaults to 1.
+            path_value (int, optional): Open path cell value. Defaults to 0.
+            fill_small_components (bool, optional): Fill isolated pockets. Defaults to True.
 
-def generate_ca_maze(
-    height: int,
-    width: int,
-    seed: Optional[int] = None,
-    initial_wall_prob: float = 0.42,
-    iterations: int = 2,
-    survive_thresh: int = 3,
-    birth_thresh: int = 5,
-    wall_value: int = 1,
-    path_value: int = 0,
-    fill_small_components: bool = True,
-) -> List[List[int]]:
-    """Generate an organic cave/maze with obstacle clusters using Cellular Automata.
+        Raises:
+            ValueError: If initial_wall_prob is outside [0.0, 1.0].
+        """
+        super().__init__(
+            height=height,
+            width=width,
+            wall_value=wall_value,
+            path_value=path_value,
+        )
+        if not (0.0 <= initial_wall_prob <= 1.0):
+            raise ValueError(
+                f"initial_wall_prob must be between 0 and 1, got {initial_wall_prob}."
+            )
+        self.initial_wall_prob = float(initial_wall_prob)
+        self.iterations = int(iterations)
+        self.survive_thresh = int(survive_thresh)
+        self.birth_thresh = int(birth_thresh)
+        self.fill_small_components = bool(fill_small_components)
 
-    Initializes random noise across the full grid without forced border walls,
-    then applies birth/survival cellular automata rules iteratively to generate
-    natural organic obstacle clusters and corridors. Disconnected open pockets
-    are filled into obstacles to guarantee a unified navigable open space.
+    @property
+    def name(self) -> str:
+        """Canonical generator identifier."""
+        return "cellular_automata"
 
-    Args:
-        height (int): Grid height (number of rows).
-        width (int): Grid width (number of columns).
-        seed (Optional[int], optional): Random seed. Defaults to None.
-        initial_wall_prob (float, optional): Initial random obstacle density. Defaults to 0.42.
-        iterations (int, optional): Smoothing iterations. Defaults to 2.
-        survive_thresh (int, optional): Min wall neighbors for wall survival. Defaults to 3.
-        birth_thresh (int, optional): Min wall neighbors to create wall from path. Defaults to 5.
-        wall_value (int, optional): Value representing obstacle. Defaults to 1.
-        path_value (int, optional): Value representing free path. Defaults to 0.
-        fill_small_components (bool, optional): Whether to fill isolated open pockets. Defaults to True.
+    def _count_wall_neighbors(self, grid: List[List[int]], row: int, col: int) -> int:
+        """Count obstacle neighbors in the 8-cell Moore neighborhood within bounds."""
+        count = 0
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == 0 and dc == 0:
+                    continue
+                nr, nc = row + dr, col + dc
+                if 0 <= nr < self.height and 0 <= nc < self.width:
+                    if grid[nr][nc] == self.wall_value:
+                        count += 1
+        return count
 
-    Returns:
-        List[List[int]]: 2D grid matrix of the generated maze.
+    def generate(self, seed: Optional[int] = None) -> List[List[int]]:
+        """Generate an organic 2D Cellular Automata grid.
 
-    Raises:
-        ValueError: If dimensions < 3 or probability outside [0, 1].
-    """
-    if height < 3 or width < 3:
-        raise ValueError(f"Grid dimensions must be at least 3x3, got ({height}, {width}).")
-    if not (0.0 <= initial_wall_prob <= 1.0):
-        raise ValueError(f"initial_wall_prob must be between 0 and 1, got {initial_wall_prob}.")
+        Args:
+            seed (Optional[int], optional): Random seed for reproducibility.
 
-    rng = random.Random(seed)
+        Returns:
+            List[List[int]]: Generated 2D grid matrix.
+        """
+        rng = random.Random(seed)
 
-    # 1. Initialize random grid without artificial border walls
-    grid = [
-        [wall_value if rng.random() < initial_wall_prob else path_value for _ in range(width)]
-        for _ in range(height)
-    ]
+        grid = [
+            [
+                self.wall_value if rng.random() < self.initial_wall_prob else self.path_value
+                for _ in range(self.width)
+            ]
+            for _ in range(self.height)
+        ]
 
-    # 2. Cellular Automata iterative updates
-    for _ in range(iterations):
-        new_grid = [[path_value for _ in range(width)] for _ in range(height)]
-        for r in range(height):
-            for c in range(width):
-                wall_neighbors = count_wall_neighbors_inbounds(grid, r, c, wall_value)
-                if grid[r][c] == wall_value:
-                    new_grid[r][c] = wall_value if wall_neighbors >= survive_thresh else path_value
-                else:
-                    new_grid[r][c] = wall_value if wall_neighbors >= birth_thresh else path_value
-        grid = new_grid
+        for _ in range(self.iterations):
+            next_grid = [
+                [self.path_value for _ in range(self.width)]
+                for _ in range(self.height)
+            ]
+            for r in range(self.height):
+                for c in range(self.width):
+                    neighbors = self._count_wall_neighbors(grid, r, c)
+                    if grid[r][c] == self.wall_value:
+                        next_grid[r][c] = (
+                            self.wall_value if neighbors >= self.survive_thresh else self.path_value
+                        )
+                    else:
+                        next_grid[r][c] = (
+                            self.wall_value if neighbors >= self.birth_thresh else self.path_value
+                        )
+            grid = next_grid
 
-    # 3. Post-processing: keep largest open connected component
-    if fill_small_components:
-        components = find_connected_components(grid, wall_value)
-        if components:
-            largest = components[0]
-            for r in range(height):
-                for c in range(width):
-                    if (r, c) not in largest:
-                        grid[r][c] = wall_value
+        if self.fill_small_components:
+            components = MazeAnalyzer.find_connected_components(grid, self.wall_value)
+            if len(components) > 1:
+                for comp in components[1:]:
+                    for r, c in comp:
+                        grid[r][c] = self.wall_value
+            elif not components or len(components[0]) < 2:
+                mid_r = self.height // 2
+                for c in range(self.width):
+                    grid[mid_r][c] = self.path_value
 
-    return grid
+        return grid

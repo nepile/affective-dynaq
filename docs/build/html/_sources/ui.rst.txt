@@ -4,10 +4,18 @@ ui package
 Submodules
 ----------
 
+ui.base\_runner module
+----------------------
+
+.. automodule:: src.ui.base_runner
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 ui.gui module
 -------------
 
-.. automodule:: ui.gui
+.. automodule:: src.ui.gui
    :members:
    :show-inheritance:
    :undoc-members:
@@ -15,7 +23,7 @@ ui.gui module
 ui.headless module
 ------------------
 
-.. automodule:: ui.headless
+.. automodule:: src.ui.headless
    :members:
    :show-inheritance:
    :undoc-members:
@@ -23,7 +31,15 @@ ui.headless module
 ui.renderer module
 ------------------
 
-.. automodule:: ui.renderer
+.. automodule:: src.ui.renderer
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ui.theme module
+---------------
+
+.. automodule:: src.ui.theme
    :members:
    :show-inheritance:
    :undoc-members:
@@ -31,7 +47,6 @@ ui.renderer module
 Module contents
 ---------------
 
-.. automodule:: ui
-   :members:
-   :show-inheritance:
-   :undoc-members:
+.. automodule:: src.ui
+   :no-index:
+

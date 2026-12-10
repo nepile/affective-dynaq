@@ -7,7 +7,7 @@ Submodules
 policies.base module
 --------------------
 
-.. automodule:: policies.base
+.. automodule:: src.policies.base
    :members:
    :show-inheritance:
    :undoc-members:
@@ -15,7 +15,7 @@ policies.base module
 policies.epsilon\_greedy module
 -------------------------------
 
-.. automodule:: policies.epsilon_greedy
+.. automodule:: src.policies.epsilon_greedy
    :members:
    :show-inheritance:
    :undoc-members:
@@ -23,8 +23,7 @@ policies.epsilon\_greedy module
 Module contents
 ---------------
 
-.. automodule:: policies
+.. automodule:: src.policies
    :members:
    :show-inheritance:
    :undoc-members:
-

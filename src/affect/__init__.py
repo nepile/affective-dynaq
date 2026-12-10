@@ -1,10 +1,10 @@
-"""Affective computing and emotional model package.
+"""Agent-side affective perception and Valence-Arousal emotion modeling package."""
 
-Provides models for computing Valence-Arousal core affect dynamics
-from sensory and reinforcement learning states.
-"""
-
+from src.affect.sensor import AffectiveSensor, SensoryObservation
 from src.affect.va_classic import ClassicValenceArousal
 
-__all__ = ["ClassicValenceArousal"]
-
+__all__ = [
+    "AffectiveSensor",
+    "SensoryObservation",
+    "ClassicValenceArousal",
+]

@@ -48,34 +48,31 @@
 <li class="toctree-l2"><a class="reference internal" href="affect.html">affect package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="agent.html">agent package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="environment.html">environment package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="evaluation.html">evaluation package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="maze.html">maze package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="policies.html">policies package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">ui package</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-ui.gui">ui.gui module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ui.gui.run_gui_experiment"><code class="docutils literal notranslate"><span class="pre">run_gui_experiment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.ui.base_runner">ui.base_runner module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.ui.base_runner.BaseSimulationRunner"><code class="docutils literal notranslate"><span class="pre">BaseSimulationRunner</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-ui.headless">ui.headless module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ui.headless.create_environment"><code class="docutils literal notranslate"><span class="pre">create_environment()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.headless.create_maze"><code class="docutils literal notranslate"><span class="pre">create_maze()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.headless.run_headless_experiment"><code class="docutils literal notranslate"><span class="pre">run_headless_experiment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.ui.gui">ui.gui module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.ui.gui.GuiRunner"><code class="docutils literal notranslate"><span class="pre">GuiRunner</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-ui.renderer">ui.renderer module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ui.renderer.render_ascii_grid"><code class="docutils literal notranslate"><span class="pre">render_ascii_grid()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.renderer.resolve_env_image_path"><code class="docutils literal notranslate"><span class="pre">resolve_env_image_path()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.renderer.save_environment_image"><code class="docutils literal notranslate"><span class="pre">save_environment_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.ui.headless">ui.headless module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.ui.headless.HeadlessRunner"><code class="docutils literal notranslate"><span class="pre">HeadlessRunner</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-ui">Module contents</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ui.render_ascii_grid"><code class="docutils literal notranslate"><span class="pre">render_ascii_grid()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.resolve_env_image_path"><code class="docutils literal notranslate"><span class="pre">resolve_env_image_path()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.run_headless_experiment"><code class="docutils literal notranslate"><span class="pre">run_headless_experiment()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui.save_environment_image"><code class="docutils literal notranslate"><span class="pre">save_environment_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.ui.renderer">ui.renderer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.ui.renderer.EnvironmentRenderer"><code class="docutils literal notranslate"><span class="pre">EnvironmentRenderer</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#module-src.ui.theme">ui.theme module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#src.ui.theme.UITheme"><code class="docutils literal notranslate"><span class="pre">UITheme</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-contents">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -112,148 +109,123 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 </section>
-<section id="module-ui.gui">
-<span id="ui-gui-module"></span><h2>ui.gui module<a class="headerlink" href="#module-ui.gui" title="Link to this heading"></a></h2>
-<p>Interactive Graphical User Interface (GUI) for Dyna-Q affective simulation.</p>
-<p>Uses Pygame to visualize agent navigation, environment layouts, real-time
-Valence-Arousal emotion dynamics, a scrollable Q-table inspector with order
-sorting (State Ascending vs Recently Updated with green highlight), and an
-interactive Start/Pause control button.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.gui.run_gui_experiment">
-<span class="sig-prename descclassname"><span class="pre">ui.gui.</span></span><span class="sig-name descname"><span class="pre">run_gui_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.gui.run_gui_experiment" title="Link to this definition"></a></dt>
-<dd><p>Run reinforcement learning simulation with an interactive Pygame GUI.</p>
+<section id="module-src.ui.base_runner">
+<span id="ui-base-runner-module"></span><h2>ui.base_runner module<a class="headerlink" href="#module-src.ui.base_runner" title="Link to this heading"></a></h2>
+<p>Abstract Template-Method base runner for multi-seed Dyna-Q simulations.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.ui.base_runner.BaseSimulationRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.ui.base_runner.</span></span><span class="sig-name descname"><span class="pre">BaseSimulationRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.ui.base_runner.BaseSimulationRunner" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Abstract base class coordinating multi-seed GridWorld simulations.</p>
+<p>Encapsulates configuration parsing, procedural maze generation, environment
+report rendering, unified GridWorld instantiation, and DynaQAgent assembly.
+Subclasses implement concrete execution modes (Headless CLI vs Pygame GUI).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.base_runner.BaseSimulationRunner.run">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.ui.base_runner.BaseSimulationRunner.run" title="Link to this definition"></a></dt>
+<dd><p>Execute the full simulation across all configured seeds.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-src.ui.gui">
+<span id="ui-gui-module"></span><h2>ui.gui module<a class="headerlink" href="#module-src.ui.gui" title="Link to this heading"></a></h2>
+<p>Object-oriented interactive Pygame GUI simulation runner.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.ui.gui.GuiRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.ui.gui.</span></span><span class="sig-name descname"><span class="pre">GuiRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.ui.gui.GuiRunner" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.ui.base_runner.BaseSimulationRunner" title="src.ui.base_runner.BaseSimulationRunner"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSimulationRunner</span></code></a></p>
+<p>Interactive Pygame GUI runner for GridWorld Dyna-Q simulations.</p>
 <dl class="simple">
 <dt>Features:</dt><dd><ul class="simple">
-<li><p>Animated agent navigation with physical collision recoil and shockwave on the grid.</p></li>
-<li><p>Clickable Start/Pause control button.</p></li>
-<li><p>Scrollable real-time Q-table inspector with dropdown sorting:
-* State (Ascending): Ordered by coordinate (0..N).
-* Recently Updated: State just updated immediately jumps to the top with green highlight.</p></li>
-<li><p>Full display of all 4 short-term memory frequencies (f_col, f_dir, f_goal, f_right)
-and Core Affect (Valence &amp; Arousal) for classic_va environment.</p></li>
+<li><p>Real-time GridWorld visualization with collision recoil and shockwave effects.</p></li>
+<li><p>Interactive Start/Pause button and FPS speed controls.</p></li>
+<li><p>Scrollable Q-table inspector with ‘Recently Updated’ and ‘By State (Asc)’ sorting.</p></li>
+<li><p>Agent-side Valence-Arousal and short-term frequency HUD display.</p></li>
 </ul>
 </dd>
 </dl>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Parsed configuration dictionary.</p>
-</dd>
-</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.gui.GuiRunner.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.ui.gui.GuiRunner.run" title="Link to this definition"></a></dt>
+<dd><p>Launch Pygame window and run interactive multi-seed simulations.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
-<section id="module-ui.headless">
-<span id="ui-headless-module"></span><h2>ui.headless module<a class="headerlink" href="#module-ui.headless" title="Link to this heading"></a></h2>
-<p>Headless runner for reinforcement learning experiments.</p>
-<p>Executes simulation benchmarks in the terminal without a GUI, manages multi-fixed
-seeds independently, logs training performance, and triggers image exports.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.headless.create_environment">
-<span class="sig-prename descclassname"><span class="pre">ui.headless.</span></span><span class="sig-name descname"><span class="pre">create_environment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_cfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">affect_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="environment.html#environment.BaseGridWorld" title="src.environment.base_gridworld.BaseGridWorld"><span class="pre">BaseGridWorld</span></a></span></span><a class="headerlink" href="#ui.headless.create_environment" title="Link to this definition"></a></dt>
-<dd><p>Instantiate the requested environment type.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>env_type</strong> (<em>str</em>) – Environment type (‘standard’, ‘classic_va’, ‘ann’).</p></li>
-<li><p><strong>grid</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>int</em><em>]</em><em>]</em>) – 2D grid matrix.</p></li>
-<li><p><strong>start_pos</strong> (<em>tuple</em>) – Origin coordinate.</p></li>
-<li><p><strong>goal_pos</strong> (<em>tuple</em>) – Target coordinate.</p></li>
-<li><p><strong>max_steps</strong> (<em>int</em>) – Step limit per episode.</p></li>
-<li><p><strong>env_cfg</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – General environment configuration.</p></li>
-<li><p><strong>affect_config</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Affective parameters.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Configured environment instance.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="environment.html#environment.base_gridworld.BaseGridWorld" title="environment.base_gridworld.BaseGridWorld">BaseGridWorld</a></p>
-</dd>
-</dl>
+<section id="module-src.ui.headless">
+<span id="ui-headless-module"></span><h2>ui.headless module<a class="headerlink" href="#module-src.ui.headless" title="Link to this heading"></a></h2>
+<p>Object-oriented headless CLI simulation runner.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.ui.headless.HeadlessRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.ui.headless.</span></span><span class="sig-name descname"><span class="pre">HeadlessRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.ui.headless.HeadlessRunner" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.ui.base_runner.BaseSimulationRunner" title="src.ui.base_runner.BaseSimulationRunner"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSimulationRunner</span></code></a></p>
+<p>Terminal-based headless runner for multi-seed GridWorld benchmarks.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.headless.HeadlessRunner.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#src.ui.headless.HeadlessRunner.run" title="Link to this definition"></a></dt>
+<dd><p>Execute multi-seed headless simulations and export environment reports.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.headless.create_maze">
-<span class="sig-prename descclassname"><span class="pre">ui.headless.</span></span><span class="sig-name descname"><span class="pre">create_maze</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ui.headless.create_maze" title="Link to this definition"></a></dt>
-<dd><p>Generate a maze grid using the requested algorithm and seed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>generator_name</strong> (<em>str</em>) – Maze generator (‘kruskal’ or ‘cellular_automata’).</p></li>
-<li><p><strong>height</strong> (<em>int</em>) – Grid height.</p></li>
-<li><p><strong>width</strong> (<em>int</em>) – Grid width.</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Generated 2D grid matrix.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[List[int]]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.headless.run_headless_experiment">
-<span class="sig-prename descclassname"><span class="pre">ui.headless.</span></span><span class="sig-name descname"><span class="pre">run_headless_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.headless.run_headless_experiment" title="Link to this definition"></a></dt>
-<dd><p>Run full reinforcement learning simulation across all specified seeds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Parsed configuration dictionary.</p>
-</dd>
-</dl>
 </dd></dl>
 
 </section>
-<section id="module-ui.renderer">
-<span id="ui-renderer-module"></span><h2>ui.renderer module<a class="headerlink" href="#module-ui.renderer" title="Link to this heading"></a></h2>
-<p>Environment rendering and image export utilities.</p>
-<p>Provides functions to export publication-quality figures of generated gridworlds
-with obstacles, start, and goal positions, formatted for research papers.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.renderer.render_ascii_grid">
-<span class="sig-prename descclassname"><span class="pre">ui.renderer.</span></span><span class="sig-name descname"><span class="pre">render_ascii_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.renderer.render_ascii_grid" title="Link to this definition"></a></dt>
-<dd><p>Generate an ASCII string representation of the grid.</p>
+<section id="module-src.ui.renderer">
+<span id="ui-renderer-module"></span><h2>ui.renderer module<a class="headerlink" href="#module-src.ui.renderer" title="Link to this heading"></a></h2>
+<p>Object-oriented environment image exporter and ASCII renderer.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.ui.renderer.</span></span><span class="sig-name descname"><span class="pre">EnvironmentRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#src.ui.theme.UITheme" title="src.ui.theme.UITheme"><span class="pre">UITheme</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'src.ui.theme.UITheme'&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Renders GridWorld layouts into publication-grade PNG figures or ASCII text.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer.dpi">
+<span class="sig-name descname"><span class="pre">dpi</span></span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer.dpi" title="Link to this definition"></a></dt>
+<dd><p>Output image resolution in dots per inch.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>grid</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>int</em><em>]</em><em>]</em>) – 2D grid matrix.</p></li>
-<li><p><strong>start_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Start coordinate.</p></li>
-<li><p><strong>goal_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Goal coordinate.</p></li>
-<li><p><strong>agent_pos</strong> (<em>Optional</em><em>[</em><em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – Agent’s current coordinate.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Multi-line string representation of the grid.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
 </dd>
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.renderer.resolve_env_image_path">
-<span class="sig-prename descclassname"><span class="pre">ui.renderer.</span></span><span class="sig-name descname"><span class="pre">resolve_env_image_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reports_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_in_experiment_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.renderer.resolve_env_image_path" title="Link to this definition"></a></dt>
-<dd><p>Resolve destination path for environment visualization image.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer.theme">
+<span class="sig-name descname"><span class="pre">theme</span></span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer.theme" title="Link to this definition"></a></dt>
+<dd><p>Color palette theme reference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>type[<a class="reference internal" href="#src.ui.theme.UITheme" title="src.ui.theme.UITheme">UITheme</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer.render_ascii">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">render_ascii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer.render_ascii" title="Link to this definition"></a></dt>
+<dd><p>Return a multi-line ASCII depiction of a GridWorld layout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer.resolve_image_path">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolve_image_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reports_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_in_experiment_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer.resolve_image_path" title="Link to this definition"></a></dt>
+<dd><p>Resolve output file path for a generated environment image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>reports_dir</strong> (<em>str</em>) – Root reports directory.</p></li>
-<li><p><strong>experiment_name</strong> (<em>str</em>) – Experiment name from configuration.</p></li>
-<li><p><strong>generator_name</strong> (<em>str</em>) – Maze generator name (e.g. ‘kruskal’, ‘cellular_automata’).</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Environment random seed.</p></li>
-<li><p><strong>save_in_experiment_dir</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, saves in
-reports/[group_name/]&lt;experiment_name&gt;/environment/seed_&lt;seed&gt;.png.
-If False, saves in reports/gridworld/&lt;generator&gt;/seed_&lt;seed&gt;.png.
-Defaults to True.</p></li>
-<li><p><strong>group_name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Optional group name grouping experiments.</p></li>
+<li><p><strong>experiment_name</strong> (<em>str</em>) – Active experiment identifier.</p></li>
+<li><p><strong>generator_name</strong> (<em>str</em>) – Maze generator name.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed used to build the environment.</p></li>
+<li><p><strong>save_in_experiment_dir</strong> (<em>bool</em><em>, </em><em>optional</em>) – Save under experiment folder if True,
+otherwise under reports/gridworld/&lt;generator&gt;/. Defaults to True.</p></li>
+<li><p><strong>group_name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Optional experiment group name.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Absolute or relative file path for the environment image.</p>
+<dd class="field-even"><p>Target PNG path.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
@@ -261,139 +233,188 @@ Defaults to True.</p></li>
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.renderer.save_environment_image">
-<span class="sig-prename descclassname"><span class="pre">ui.renderer.</span></span><span class="sig-name descname"><span class="pre">save_environment_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'reports'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geodesic_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimal_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obstacle_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_line_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.renderer.save_environment_image" title="Link to this definition"></a></dt>
-<dd><p>Save a publication-quality visual image matching research paper specifications.</p>
-<p>Renders grid cells, obstacles, start (S), goal (G), shortest geodesic path,
-detailed subtitle metrics (obstacle percentage, distance), and a clean legend.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.ui.renderer.EnvironmentRenderer.save_image">
+<span class="sig-name descname"><span class="pre">save_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="maze.html#src.maze.validation.MazeLayout" title="src.maze.validation.MazeLayout"><span class="pre">MazeLayout</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_env_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#src.ui.renderer.EnvironmentRenderer.save_image" title="Link to this definition"></a></dt>
+<dd><p>Render and save a publication-quality figure of the GridWorld layout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>grid</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>int</em><em>]</em><em>]</em>) – 2D grid matrix (0 for path, 1 for wall).</p></li>
-<li><p><strong>start_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Start coordinate (row, col).</p></li>
-<li><p><strong>goal_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Goal coordinate (row, col).</p></li>
-<li><p><strong>generator_name</strong> (<em>str</em>) – Name of the obstacle generator (‘kruskal’, ‘cellular_automata’).</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed used to generate the environment.</p></li>
-<li><p><strong>output_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – Base directory for reports. Defaults to “reports”.</p></li>
-<li><p><strong>geodesic_distance</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Length of maximum geodesic distance.</p></li>
-<li><p><strong>optimal_path</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – Coordinate path for overlay.</p></li>
-<li><p><strong>dpi</strong> (<em>int</em><em>, </em><em>optional</em>) – Image resolution DPI. Defaults to 300.</p></li>
-<li><p><strong>obstacle_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for obstacle cells. Defaults to Dark Navy (40, 55, 71).</p></li>
-<li><p><strong>grid_line_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for grid divider lines. Defaults to (210, 210, 210).</p></li>
-<li><p><strong>start_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for start cell (S). Defaults to (46, 204, 113).</p></li>
-<li><p><strong>goal_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for goal cell (G). Defaults to (255, 140, 0).</p></li>
-<li><p><strong>save_path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Explicit destination path. If omitted, uses output_dir.</p></li>
+<li><p><strong>layout</strong> (<a class="reference internal" href="maze.html#src.maze.validation.MazeLayout" title="src.maze.validation.MazeLayout"><em>MazeLayout</em></a>) – Analyzed maze topology (grid, start, goal, optimal_path).</p></li>
+<li><p><strong>generator_name</strong> (<em>str</em>) – Maze generator label.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Environment random seed.</p></li>
+<li><p><strong>save_path</strong> (<em>str</em>) – Destination PNG file path.</p></li>
+<li><p><strong>show_env_info</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, displays title, subtitle, axis ticks,
+shortest path, and legend. If False, renders only the clean GridWorld,
+obstacles, Start (S), and Goal (G). Defaults to True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Absolute or relative path to the generated image file.</p>
+<dd class="field-even"><p>Path to the saved PNG file.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
+</dd></dl>
+
 </dd></dl>
 
 </section>
-<section id="module-ui">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-ui" title="Link to this heading"></a></h2>
-<p>User interface package for simulation execution and visual rendering.</p>
-<p>Provides headless execution, Pygame GUI viewer, and publication-ready figure exports.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.render_ascii_grid">
-<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">render_ascii_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.render_ascii_grid" title="Link to this definition"></a></dt>
-<dd><p>Generate an ASCII string representation of the grid.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>grid</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>int</em><em>]</em><em>]</em>) – 2D grid matrix.</p></li>
-<li><p><strong>start_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Start coordinate.</p></li>
-<li><p><strong>goal_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Goal coordinate.</p></li>
-<li><p><strong>agent_pos</strong> (<em>Optional</em><em>[</em><em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – Agent’s current coordinate.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Multi-line string representation of the grid.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
+<section id="module-src.ui.theme">
+<span id="ui-theme-module"></span><h2>ui.theme module<a class="headerlink" href="#module-src.ui.theme" title="Link to this heading"></a></h2>
+<p>Object-oriented UI color palette and visual styling theme constants.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.ui.theme.</span></span><span class="sig-name descname"><span class="pre">UITheme</span></span><a class="headerlink" href="#src.ui.theme.UITheme" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Centralized visual color theme for Pygame GUI and Matplotlib renderers.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.ACCENT">
+<span class="sig-name descname"><span class="pre">ACCENT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(241,</span> <span class="pre">196,</span> <span class="pre">15)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.ACCENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.AGENT">
+<span class="sig-name descname"><span class="pre">AGENT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(127,</span> <span class="pre">140,</span> <span class="pre">141)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.AGENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.BG">
+<span class="sig-name descname"><span class="pre">BG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(245,</span> <span class="pre">247,</span> <span class="pre">250)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.BG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.BTN_HOVER">
+<span class="sig-name descname"><span class="pre">BTN_HOVER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(243,</span> <span class="pre">156,</span> <span class="pre">18)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.BTN_HOVER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.BTN_PAUSE">
+<span class="sig-name descname"><span class="pre">BTN_PAUSE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(230,</span> <span class="pre">126,</span> <span class="pre">34)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.BTN_PAUSE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.BTN_START">
+<span class="sig-name descname"><span class="pre">BTN_START</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(46,</span> <span class="pre">204,</span> <span class="pre">113)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.BTN_START" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.DROPDOWN_BG">
+<span class="sig-name descname"><span class="pre">DROPDOWN_BG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(42,</span> <span class="pre">52,</span> <span class="pre">65)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.DROPDOWN_BG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.DROPDOWN_BORDER">
+<span class="sig-name descname"><span class="pre">DROPDOWN_BORDER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(75,</span> <span class="pre">92,</span> <span class="pre">112)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.DROPDOWN_BORDER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.DROPDOWN_HOVER">
+<span class="sig-name descname"><span class="pre">DROPDOWN_HOVER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(55,</span> <span class="pre">68,</span> <span class="pre">85)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.DROPDOWN_HOVER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.GOAL">
+<span class="sig-name descname"><span class="pre">GOAL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(46,</span> <span class="pre">204,</span> <span class="pre">113)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.GOAL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.GRID_LINE">
+<span class="sig-name descname"><span class="pre">GRID_LINE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(210,</span> <span class="pre">210,</span> <span class="pre">210)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.GRID_LINE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.PATH">
+<span class="sig-name descname"><span class="pre">PATH</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(255,</span> <span class="pre">255,</span> <span class="pre">255)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.PATH" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.Q_BEST">
+<span class="sig-name descname"><span class="pre">Q_BEST</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(46,</span> <span class="pre">204,</span> <span class="pre">113)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.Q_BEST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.ROW_ACTIVE">
+<span class="sig-name descname"><span class="pre">ROW_ACTIVE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(41,</span> <span class="pre">128,</span> <span class="pre">185)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.ROW_ACTIVE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.ROW_ALT">
+<span class="sig-name descname"><span class="pre">ROW_ALT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(32,</span> <span class="pre">39,</span> <span class="pre">49)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.ROW_ALT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.ROW_UPDATED">
+<span class="sig-name descname"><span class="pre">ROW_UPDATED</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(39,</span> <span class="pre">174,</span> <span class="pre">96)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.ROW_UPDATED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.SCROLLBAR">
+<span class="sig-name descname"><span class="pre">SCROLLBAR</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(90,</span> <span class="pre">105,</span> <span class="pre">120)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.SCROLLBAR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.SCROLLBAR_THUMB">
+<span class="sig-name descname"><span class="pre">SCROLLBAR_THUMB</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(140,</span> <span class="pre">155,</span> <span class="pre">175)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.SCROLLBAR_THUMB" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.SHORTEST_PATH_HEX">
+<span class="sig-name descname"><span class="pre">SHORTEST_PATH_HEX</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'#3498db'</span></span><a class="headerlink" href="#src.ui.theme.UITheme.SHORTEST_PATH_HEX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.SIDEBAR_BG">
+<span class="sig-name descname"><span class="pre">SIDEBAR_BG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(28,</span> <span class="pre">34,</span> <span class="pre">43)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.SIDEBAR_BG" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.SIDEBAR_PANEL">
+<span class="sig-name descname"><span class="pre">SIDEBAR_PANEL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(36,</span> <span class="pre">44,</span> <span class="pre">54)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.SIDEBAR_PANEL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.START">
+<span class="sig-name descname"><span class="pre">START</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(93,</span> <span class="pre">173,</span> <span class="pre">226)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.START" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.TEXT">
+<span class="sig-name descname"><span class="pre">TEXT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(236,</span> <span class="pre">240,</span> <span class="pre">241)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.TEXT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.TEXT_DIM">
+<span class="sig-name descname"><span class="pre">TEXT_DIM</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(160,</span> <span class="pre">172,</span> <span class="pre">184)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.TEXT_DIM" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.WALL">
+<span class="sig-name descname"><span class="pre">WALL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(40,</span> <span class="pre">55,</span> <span class="pre">71)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.WALL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.WALL_BORDER">
+<span class="sig-name descname"><span class="pre">WALL_BORDER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(105,</span> <span class="pre">105,</span> <span class="pre">105)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.WALL_BORDER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.WALL_HIT">
+<span class="sig-name descname"><span class="pre">WALL_HIT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(215,</span> <span class="pre">38,</span> <span class="pre">56)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.WALL_HIT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.ui.theme.UITheme.WALL_HIT_BORDER">
+<span class="sig-name descname"><span class="pre">WALL_HIT_BORDER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(255,</span> <span class="pre">90,</span> <span class="pre">95)</span></span><a class="headerlink" href="#src.ui.theme.UITheme.WALL_HIT_BORDER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.resolve_env_image_path">
-<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">resolve_env_image_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reports_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_in_experiment_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.resolve_env_image_path" title="Link to this definition"></a></dt>
-<dd><p>Resolve destination path for environment visualization image.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>reports_dir</strong> (<em>str</em>) – Root reports directory.</p></li>
-<li><p><strong>experiment_name</strong> (<em>str</em>) – Experiment name from configuration.</p></li>
-<li><p><strong>generator_name</strong> (<em>str</em>) – Maze generator name (e.g. ‘kruskal’, ‘cellular_automata’).</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Environment random seed.</p></li>
-<li><p><strong>save_in_experiment_dir</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, saves in
-reports/[group_name/]&lt;experiment_name&gt;/environment/seed_&lt;seed&gt;.png.
-If False, saves in reports/gridworld/&lt;generator&gt;/seed_&lt;seed&gt;.png.
-Defaults to True.</p></li>
-<li><p><strong>group_name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Optional group name grouping experiments.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Absolute or relative file path for the environment image.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.run_headless_experiment">
-<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">run_headless_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.run_headless_experiment" title="Link to this definition"></a></dt>
-<dd><p>Run full reinforcement learning simulation across all specified seeds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>]</em>) – Parsed configuration dictionary.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="ui.save_environment_image">
-<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">save_environment_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'reports'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geodesic_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimal_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obstacle_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_line_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">goal_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#ui.save_environment_image" title="Link to this definition"></a></dt>
-<dd><p>Save a publication-quality visual image matching research paper specifications.</p>
-<p>Renders grid cells, obstacles, start (S), goal (G), shortest geodesic path,
-detailed subtitle metrics (obstacle percentage, distance), and a clean legend.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>grid</strong> (<em>List</em><em>[</em><em>List</em><em>[</em><em>int</em><em>]</em><em>]</em>) – 2D grid matrix (0 for path, 1 for wall).</p></li>
-<li><p><strong>start_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Start coordinate (row, col).</p></li>
-<li><p><strong>goal_pos</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Goal coordinate (row, col).</p></li>
-<li><p><strong>generator_name</strong> (<em>str</em>) – Name of the obstacle generator (‘kruskal’, ‘cellular_automata’).</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed used to generate the environment.</p></li>
-<li><p><strong>output_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – Base directory for reports. Defaults to “reports”.</p></li>
-<li><p><strong>geodesic_distance</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Length of maximum geodesic distance.</p></li>
-<li><p><strong>optimal_path</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – Coordinate path for overlay.</p></li>
-<li><p><strong>dpi</strong> (<em>int</em><em>, </em><em>optional</em>) – Image resolution DPI. Defaults to 300.</p></li>
-<li><p><strong>obstacle_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for obstacle cells. Defaults to Dark Navy (40, 55, 71).</p></li>
-<li><p><strong>grid_line_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for grid divider lines. Defaults to (210, 210, 210).</p></li>
-<li><p><strong>start_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for start cell (S). Defaults to (46, 204, 113).</p></li>
-<li><p><strong>goal_color</strong> (<em>Optional</em><em>[</em><em>Any</em><em>]</em><em>, </em><em>optional</em>) – Color for goal cell (G). Defaults to (255, 140, 0).</p></li>
-<li><p><strong>save_path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Explicit destination path. If omitted, uses output_dir.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Absolute or relative path to the generated image file.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
+</section>
+<section id="module-contents">
+<h2>Module contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<p>User interface, rendering, and simulation runner package.</p>
 </section>
 </section>
 

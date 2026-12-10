@@ -1,40 +1,43 @@
-"""UI color palette and visual styling constants for simulation and rendering.
+"""Object-oriented UI color palette and visual styling theme constants."""
 
-Centralizes all visual theme colors matching publication standards.
-"""
+from typing import Tuple
 
-# Base canvas & grid
-COLOR_BG = (245, 247, 250)
-COLOR_WALL = (40, 55, 71)            # Dark navy obstacle (#283747)
-COLOR_WALL_BORDER = (105, 105, 105) # Obstacle border (normal)
-COLOR_WALL_HIT = (215, 38, 56)       # Impact red flash (#d72638)
-COLOR_WALL_HIT_BORDER = (255, 90, 95)
-COLOR_PATH = (255, 255, 255)
-COLOR_GRID_LINE = (210, 210, 210)
-COLOR_START = (46, 204, 113)
-COLOR_GOAL = (255, 140, 0)
-COLOR_AGENT = (52, 152, 219)
 
-# Sidebar HUD
-COLOR_SIDEBAR_BG = (28, 34, 43)
-COLOR_SIDEBAR_PANEL = (36, 44, 54)
-COLOR_TEXT = (236, 240, 241)
-COLOR_TEXT_DIM = (160, 172, 184)
-COLOR_ACCENT = (241, 196, 15)
+class UITheme:
+    """Centralized visual color theme for Pygame GUI and Matplotlib renderers."""
 
-# Buttons and controls
-COLOR_BTN_PAUSE = (230, 126, 34)
-COLOR_BTN_START = (46, 204, 113)
-COLOR_BTN_HOVER = (243, 156, 18)
+    # Base canvas & GridWorld cells
+    BG: Tuple[int, int, int] = (245, 247, 250)
+    WALL: Tuple[int, int, int] = (40, 55, 71)            # Dark navy obstacle (#283747)
+    WALL_BORDER: Tuple[int, int, int] = (105, 105, 105)  # Normal obstacle border
+    WALL_HIT: Tuple[int, int, int] = (215, 38, 56)       # Collision flash red
+    WALL_HIT_BORDER: Tuple[int, int, int] = (255, 90, 95)
+    PATH: Tuple[int, int, int] = (255, 255, 255)
+    GRID_LINE: Tuple[int, int, int] = (210, 210, 210)
+    START: Tuple[int, int, int] = (93, 173, 226)         # Light blue Start 'S' (#5dade2)
+    GOAL: Tuple[int, int, int] = (46, 204, 113)          # Emerald green Goal 'G' (#2ecc71)
+    AGENT: Tuple[int, int, int] = (127, 140, 141)        # Gray agent node (#7f8c8d)
+    SHORTEST_PATH_HEX: str = "#3498db"
 
-# Q-Table Inspector
-COLOR_ROW_ACTIVE = (41, 128, 185)
-COLOR_ROW_UPDATED = (39, 174, 96)
-COLOR_ROW_ALT = (32, 39, 49)
-COLOR_Q_BEST = (46, 204, 113)
-COLOR_SCROLLBAR = (90, 105, 120)
-COLOR_SCROLLBAR_THUMB = (140, 155, 175)
-COLOR_DROPDOWN_BG = (42, 52, 65)
-COLOR_DROPDOWN_BORDER = (75, 92, 112)
-COLOR_DROPDOWN_HOVER = (55, 68, 85)
+    # Sidebar HUD
+    SIDEBAR_BG: Tuple[int, int, int] = (28, 34, 43)
+    SIDEBAR_PANEL: Tuple[int, int, int] = (36, 44, 54)
+    TEXT: Tuple[int, int, int] = (236, 240, 241)
+    TEXT_DIM: Tuple[int, int, int] = (160, 172, 184)
+    ACCENT: Tuple[int, int, int] = (241, 196, 15)
 
+    # Interactive controls
+    BTN_PAUSE: Tuple[int, int, int] = (230, 126, 34)
+    BTN_START: Tuple[int, int, int] = (46, 204, 113)
+    BTN_HOVER: Tuple[int, int, int] = (243, 156, 18)
+
+    # Q-Table Inspector
+    ROW_ACTIVE: Tuple[int, int, int] = (41, 128, 185)
+    ROW_UPDATED: Tuple[int, int, int] = (39, 174, 96)
+    ROW_ALT: Tuple[int, int, int] = (32, 39, 49)
+    Q_BEST: Tuple[int, int, int] = (46, 204, 113)
+    SCROLLBAR: Tuple[int, int, int] = (90, 105, 120)
+    SCROLLBAR_THUMB: Tuple[int, int, int] = (140, 155, 175)
+    DROPDOWN_BG: Tuple[int, int, int] = (42, 52, 65)
+    DROPDOWN_BORDER: Tuple[int, int, int] = (75, 92, 112)
+    DROPDOWN_HOVER: Tuple[int, int, int] = (55, 68, 85)

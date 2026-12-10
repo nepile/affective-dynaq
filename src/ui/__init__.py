@@ -1,15 +1,15 @@
-"""User interface package for simulation execution and visual rendering.
+"""User interface, rendering, and simulation runner package."""
 
-Provides headless execution, Pygame GUI viewer, and publication-ready figure exports.
-"""
-
-from src.ui.headless import run_headless_experiment
-from src.ui.renderer import render_ascii_grid, resolve_env_image_path, save_environment_image
+from src.ui.base_runner import BaseSimulationRunner
+from src.ui.gui import GuiRunner
+from src.ui.headless import HeadlessRunner
+from src.ui.renderer import EnvironmentRenderer
+from src.ui.theme import UITheme
 
 __all__ = [
-    "run_headless_experiment",
-    "save_environment_image",
-    "resolve_env_image_path",
-    "render_ascii_grid",
+    "UITheme",
+    "EnvironmentRenderer",
+    "BaseSimulationRunner",
+    "HeadlessRunner",
+    "GuiRunner",
 ]
-

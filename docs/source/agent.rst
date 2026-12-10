@@ -7,7 +7,7 @@ Submodules
 agent.dyna\_q module
 --------------------
 
-.. automodule:: agent.dyna_q
+.. automodule:: src.agent.dyna_q
    :members:
    :show-inheritance:
    :undoc-members:
@@ -15,7 +15,7 @@ agent.dyna\_q module
 agent.planning module
 ---------------------
 
-.. automodule:: agent.planning
+.. automodule:: src.agent.planning
    :members:
    :show-inheritance:
    :undoc-members:
@@ -23,7 +23,7 @@ agent.planning module
 agent.q\_table module
 ---------------------
 
-.. automodule:: agent.q_table
+.. automodule:: src.agent.q_table
    :members:
    :show-inheritance:
    :undoc-members:
@@ -31,7 +31,7 @@ agent.q\_table module
 Module contents
 ---------------
 
-.. automodule:: agent
+.. automodule:: src.agent
    :members:
    :show-inheritance:
    :undoc-members:
